@@ -1,4 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/jpeg" href="profile.jpg"><link rel="apple-touch-icon" href="profile.jpg"><title>Cosmin Hattwig</title>
+<script>
+if(new URLSearchParams(location.search).has('notrack'))localStorage.setItem('artist_notrack','1');
+window.__notrack=localStorage.getItem('artist_notrack')==='1';
+function track(ev,props){if(window.__notrack||!window.posthog)return;posthog.capture(ev,Object.assign({page:'artist_portfolio'},props||{}))}
+</script>
+<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+if(!window.__notrack){posthog.init('phc_yitvMpYPiPQYJD58PGNjG7hEQYqAdqRCdCtyxF4wDvHx',{api_host:'https://eu.i.posthog.com',person_profiles:'never',cookieless_mode:'always',capture_pageview:false,autocapture:false,disable_session_recording:true});
+track('artist_pageview',{});}</script>
 <style>
 body{margin:0;overflow-x:hidden;background:#141a33;color:#f3ead8;font-family:Arial,Helvetica,sans-serif;text-align:center}
 #bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.9;transition:opacity .9s}.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:48px 20px}
@@ -48,13 +56,13 @@ else{f.classList.remove('tall');f.src='https://open.spotify.com/embed/track/'+s.
 const urls={spotify:'https://open.spotify.com/track/'+s.spotify,apple:s.apple,youtube:s.youtube};
 const names={spotify:'Spotify',apple:'Apple Music',youtube:'YouTube'};
 document.getElementById('openlink').innerHTML=urls[platform]?'<a href="'+urls[platform]+'" target="_blank" rel="noopener" style="color:#b45a3c">Open in '+names[platform]+'</a>':'';}
-function render(){const s=songs[i];
+function render(){const s=songs[i];track('artist_song_view',{song:s.title});
 document.getElementById('title').textContent=s.title;
 document.getElementById('note').textContent=s.note;
 document.getElementById('desc').textContent=s.desc||'';
 setPlayer('spotify');
 const L=document.getElementById('links');L.innerHTML='';
-const add=(label,platform,available)=>{const b=document.createElement('button');b.textContent=available?label:label+' soon';b.className=available?'':'soon';b.style.cssText='background:#1d2440;color:#f7ead2;border:0;padding:13px 22px;border-radius:15px;letter-spacing:.12em;text-transform:uppercase;font-size:13px;cursor:pointer';if(!available)b.style.opacity=.45;b.onclick=()=>{if(available)setPlayer(platform);};L.appendChild(b);};
+const add=(label,platform,available)=>{const b=document.createElement('button');b.textContent=available?label:label+' soon';b.className=available?'':'soon';b.style.cssText='background:#1d2440;color:#f7ead2;border:0;padding:13px 22px;border-radius:15px;letter-spacing:.12em;text-transform:uppercase;font-size:13px;cursor:pointer';if(!available)b.style.opacity=.45;b.onclick=()=>{if(available){track('artist_player_click',{song:songs[i].title,platform:platform});setPlayer(platform);}};L.appendChild(b);};
 add('Spotify','spotify',true);add('Apple Music','apple',!!s.appleEmbed);add('YouTube','youtube',!!s.ytId);
 document.getElementById('dots').textContent=songs.map((_,j)=>j===i?'●':'○').join(' ');}
 let busy=false;
@@ -64,5 +72,10 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{m.classList.remove('out');b
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
 let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)move(dx<0?1:-1);tx=null;},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+if(a.href.includes('instagram.com'))track('artist_social_click',{network:'instagram'});
+else if(a.href.includes('facebook.com'))track('artist_social_click',{network:'facebook'});
+else if(a.href.includes('spotify.com')||a.href.includes('music.apple.com')||a.href.includes('youtube.com'))
+track('artist_open_in_click',{song:songs[i].title,url:a.href});});
 render();
 </script></body></html>
