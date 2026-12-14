@@ -136,7 +136,16 @@ document.querySelectorAll('.cover-card').forEach(function(card){var a=card.query
 ['piano','guitar'].forEach(function(which){var grid=document.getElementById('grid-'+which);var pager=document.createElement('div');pager.className='pager';pager.id='pager-'+which;pager.innerHTML='<button onclick="pageMove(\''+which+'\',-1)">&#8249; Prev</button><span id="page-'+which+'"></span><button onclick="pageMove(\''+which+'\',1)">Next &#8250;</button>';grid.parentNode.insertBefore(pager,grid.nextSibling);paginate(which);});
 showInstrument('piano');
 </script><script>
-var themes={hero:"radial-gradient(900px 500px at 15% 0%,rgba(224,154,122,.24),transparent 60%),radial-gradient(800px 500px at 90% 80%,rgba(64,90,160,.25),transparent 60%),linear-gradient(180deg,#141a33,#1d1638)",catalogue:"radial-gradient(900px 550px at 85% 10%,rgba(180,70,50,.28),transparent 60%),radial-gradient(800px 500px at 10% 90%,rgba(120,40,70,.24),transparent 60%),linear-gradient(180deg,#1a1226,#2a1420)",covers:"radial-gradient(900px 550px at 15% 10%,rgba(38,120,130,.26),transparent 60%),radial-gradient(800px 500px at 90% 90%,rgba(224,154,122,.16),transparent 60%),linear-gradient(180deg,#0f2230,#122a2e)",footer:"radial-gradient(800px 500px at 50% 0%,rgba(224,154,122,.20),transparent 60%),linear-gradient(180deg,#171233,#141a33)"};
-function setTheme(){var y=window.scrollY+window.innerHeight*0.45;var heads=[].slice.call(document.querySelectorAll('h1,h2'));var cat=heads.filter(function(e){return e.textContent.trim()==='Catalogue'})[0];var cov=heads.filter(function(e){return e.textContent.trim()==='Covers'})[0];var also=heads.filter(function(e){return e.textContent.trim()==='Also by Cosmin'})[0];var t='hero';if(cat&&y>cat.getBoundingClientRect().top+window.scrollY)t='catalogue';if(cov&&y>cov.getBoundingClientRect().top+window.scrollY)t='covers';if(also&&y>also.getBoundingClientRect().top+window.scrollY)t='footer';document.getElementById('gradbg').style.background=themes[t];}
-window.addEventListener('scroll',setTheme,{passive:true});setTheme();
+// Gradual gradient: colours interpolate continuously with scroll position
+var stops=[
+ {at:0,        top:[20,26,51],  bottom:[29,22,56],  glow:[224,154,122], glow2:[64,90,160]},
+ {at:'catalogue',top:[26,18,38],bottom:[42,20,32],  glow:[180,70,50],   glow2:[120,40,70]},
+ {at:'covers', top:[15,34,48],  bottom:[18,42,46],  glow:[38,120,130],  glow2:[224,154,122]},
+ {at:'footer', top:[23,18,51],  bottom:[20,26,51],  glow:[224,154,122], glow2:[70,60,140]}
+];
+function anchorY(name){if(name===0)return 0;var heads=[].slice.call(document.querySelectorAll('h1,h2'));var el=heads.filter(function(e){return e.textContent.trim().toLowerCase()===name||(name==='footer'&&e.textContent.trim()==='Also by Cosmin')})[0];return el?el.getBoundingClientRect().top+window.scrollY-window.innerHeight*0.45:document.body.scrollHeight;}
+function lerp(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+function setTheme(){var y=window.scrollY;var pts=stops.map(function(s){return {y:anchorY(s.at),s:s}});var a=pts[0],b=pts[pts.length-1];for(var i=0;i<pts.length-1;i++){if(y>=pts[i].y&&y<=pts[i+1].y){a=pts[i];b=pts[i+1];break}if(y>pts[i+1].y){a=pts[i+1];b=pts[i+1]}}var t=(b.y>a.y)?Math.min(1,Math.max(0,(y-a.y)/(b.y-a.y))):0;var top=lerp(a.s.top,b.s.top,t),bot=lerp(a.s.bottom,b.s.bottom,t),g1=lerp(a.s.glow,b.s.glow,t),g2=lerp(a.s.glow2,b.s.glow2,t);document.getElementById('gradbg').style.background='radial-gradient(900px 550px at 15% 0%,'+rgba(g1,.24)+',transparent 60%),radial-gradient(850px 520px at 90% 85%,'+rgba(g2,.24)+',transparent 60%),linear-gradient(180deg,'+rgba(top,1)+','+rgba(bot,1)+')';}
+var ticking=false;window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){setTheme();ticking=false})}}, {passive:true});window.addEventListener('resize',setTheme);setTheme();
 </script></body></html>
