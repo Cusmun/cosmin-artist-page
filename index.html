@@ -23,7 +23,7 @@ h2{letter-spacing:.25em;text-transform:uppercase;margin:28px 0 6px}
 .note{opacity:.75;margin:0 0 20px}
 iframe{border:0;border-radius:15px;width:min(560px,92vw);height:152px;transition:height .35s ease}
 iframe.tall{height:315px}
-.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap;margin-top:18px}
 .links a,.soon{background:#1d2440;color:#f7ead2;text-decoration:none;padding:13px 22px;border-radius:15px;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
 .soon{opacity:.45}
 .desc{font-style:italic;font-size:18px;line-height:1.5;max-width:560px;margin:0 auto 22px;color:#e8dcc4}
@@ -55,6 +55,10 @@ if(platform==='apple'&&s.appleEmbed){f.classList.remove('tall');f.src='https://e
 else if(platform==='youtube'&&s.ytId){f.classList.add('tall');f.src='https://www.youtube-nocookie.com/embed/'+s.ytId+'?rel=0';}
 else{f.classList.remove('tall');f.src='https://open.spotify.com/embed/track/'+s.spotify+'?utm_source=generator';}
 const urls={spotify:'https://open.spotify.com/track/'+s.spotify,apple:s.apple,youtube:s.youtube};
+const icons={
+spotify:'<svg width="34" height="34" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.15a.75.75 0 1 1-.34-1.46c4.5-1.03 8.36-.57 11.5 1.36.34.2.45.66.24 1zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.2-1.97-8.08-2.54-11.87-1.4a.94.94 0 0 1-.54-1.8c4.33-1.31 9.72-.67 13.39 1.6.42.26.56.87.31 1.29zm.11-3.4C15.27 8.4 8.94 8.13 5.35 9.22a1.13 1.13 0 1 1-.66-2.16c4.1-1.24 11.03-.95 15.45 1.67a1.13 1.13 0 0 1-1.06 1.9z"/></svg>',
+apple:'<svg width="34" height="34" viewBox="0 0 24 24" fill="#f3ead8"><path d="M16.36 12.76c.03-2.1 1.72-3.1 1.8-3.15-.98-1.44-2.5-1.63-3.05-1.66-1.3-.13-2.53.77-3.19.77-.66 0-1.67-.75-2.75-.73-1.41.02-2.72.82-3.45 2.09-1.47 2.55-.38 6.33 1.06 8.4.7 1.02 1.54 2.16 2.64 2.12 1.06-.04 1.46-.68 2.74-.68s1.64.68 2.76.66c1.14-.02 1.86-1.04 2.56-2.06.8-1.18 1.14-2.32 1.16-2.38-.03-.01-2.22-.85-2.28-3.38zM14.16 6.6c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.26-.54.62-1.01 1.61-.88 2.56.94.07 1.9-.47 2.47-1.15z"/></svg>',
+youtube:'<svg width="38" height="34" viewBox="0 0 28 24"><rect x="1" y="3" width="26" height="18" rx="5" fill="#FF0000"/><path d="M11.5 8.2v7.6L18 12z" fill="#fff"/></svg>'};
 const names={spotify:'Spotify',apple:'Apple Music',youtube:'YouTube'};
 document.getElementById('openlink').innerHTML=urls[platform]?'<a href="'+urls[platform]+'" target="_blank" rel="noopener" style="color:#b45a3c">Open in '+names[platform]+'</a>':'';}
 function render(){const s=songs[i];track('artist_song_view',{song:s.title});
@@ -63,7 +67,7 @@ document.getElementById('note').textContent=s.note;
 document.getElementById('desc').textContent=s.desc||'';
 setPlayer('spotify');
 const L=document.getElementById('links');L.innerHTML='';
-const add=(label,platform,available)=>{const b=document.createElement('button');b.textContent=available?label:label+' soon';b.className=available?'':'soon';b.style.cssText='background:#1d2440;color:#f7ead2;border:0;padding:13px 22px;border-radius:15px;letter-spacing:.12em;text-transform:uppercase;font-size:13px;cursor:pointer';if(!available)b.style.opacity=.45;b.onclick=()=>{if(available){track('artist_player_click',{song:songs[i].title,platform:platform});setPlayer(platform);}};L.appendChild(b);};
+const add=(label,platform,available)=>{const b=document.createElement('button');b.innerHTML=icons[platform]+(available?'':'<span style="display:block;font-size:9px;letter-spacing:.15em;margin-top:2px">SOON</span>');b.setAttribute('aria-label',label+(available?'':' soon'));b.title=label;b.className=available?'':'soon';b.style.cssText='background:#1d2440;color:#f7ead2;border:0;padding:12px 26px;border-radius:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center';if(!available)b.style.opacity=.45;b.onclick=()=>{if(available){track('artist_player_click',{song:songs[i].title,platform:platform});setPlayer(platform);}};L.appendChild(b);};
 add('Spotify','spotify',true);add('Apple Music','apple',!!s.appleEmbed);add('YouTube','youtube',!!s.ytId);
 document.getElementById('dots').textContent=songs.map((_,j)=>j===i?'●':'○').join(' ');}
 let busy=false;
