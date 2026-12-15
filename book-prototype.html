@@ -64,21 +64,18 @@ function turn(d){
  if(turning)return;
  const n=Math.max(0,Math.min(total-1,cur+d)); if(n===cur)return;
  turning=true;
- const flip=document.getElementById('flip');
- if(d>0){const first=cur===0;document.querySelector('.book-wrap').classList.remove('closed');
-  // build sheet for target spread, hide static pages underneath
-  const sheet=document.createElement('div');sheet.className='flip';sheet.style.zIndex=6;
-  const front=cur===0?`<div class="face front cover-face"><img src="a-dark-anthology-cover-cinzel.webp" alt=""></div>`:`<div class="face front">${descPage(songs[cur-1],cur-1)}</div>`;
-  const back=n===1?`<div class="face back"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound.</p></div></div>`:`<div class="face back">${playerPage(songs[n-2]||songs[0])}</div>`;
-  sheet.innerHTML=front+back;book.appendChild(sheet);
-  requestAnimationFrame(()=>{sheet.classList.add('turned');setTimeout(()=>{cur=n;render();turning=false;if(first)dust()},920)});
- }else{
-  const sheet=document.createElement('div');sheet.className='flip turned';sheet.style.zIndex=6;sheet.style.transition='none';
-  const front=n===0?`<div class="face front cover-face"><img src="a-dark-anthology-cover-cinzel.webp" alt=""></div>`:`<div class="face front">${descPage(songs[n-1],n-1)}</div>`;
-  const back=cur===1?`<div class="face back"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound.</p></div></div>`:`<div class="face back">${playerPage(songs[cur-2]||songs[0])}</div>`;
-  sheet.innerHTML=front+back;book.appendChild(sheet);
-  requestAnimationFrame(()=>{sheet.style.transition='';sheet.classList.remove('turned');setTimeout(()=>{cur=n;render();turning=false},920)});
- }
+ const first=cur===0&&d>0;
+ if(first)document.querySelector('.book-wrap').classList.remove('closed');
+ book.style.transition='transform .45s ease,opacity .45s ease';
+ book.style.transform='rotateY('+(d>0?-14:14)+'deg)';
+ book.style.opacity='0';
+ setTimeout(()=>{
+  cur=n;render();
+  book.style.transition='none';
+  book.style.transform='rotateY('+(d>0?14:-14)+'deg)';
+  requestAnimationFrame(()=>{book.style.transition='transform .45s ease,opacity .45s ease';book.style.transform='rotateY(0deg)';book.style.opacity='1';
+   setTimeout(()=>{turning=false;if(first)dust()},470)});
+ },470);
 }
 let sx=null;
 book.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
