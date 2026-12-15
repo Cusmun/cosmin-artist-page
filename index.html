@@ -87,7 +87,7 @@ iframe.tall{height:315px}
 #discography .bk-links svg{width:34px;height:34px}
 body.hide-end .bk-back{visibility:hidden}
 #book-slice{display:none}
-@media(max-width:640px){#book-slice{display:block;position:absolute;left:-16px;top:0;bottom:0;width:26px;background-image:url('parchment-texture.webp');background-size:cover;border-radius:15px 4px 4px 15px;box-shadow:inset -14px 0 18px -8px rgba(60,40,20,.55),inset 6px 0 10px -6px rgba(60,40,20,.35);opacity:0;transition:opacity .15s;z-index:0}
+@media(max-width:640px){#book-slice{display:block;position:absolute;left:-16px;top:0;bottom:0;width:26px;background-image:url('parchment-texture.webp');background-size:cover;border-radius:15px 4px 4px 15px;box-shadow:inset -14px 0 18px -8px rgba(60,40,20,.55),inset 6px 0 10px -6px rgba(60,40,20,.35);opacity:0;z-index:0}
 #book{position:relative;z-index:1}}
 
 #book-wrap{width:min(760px,94vw);margin:0 auto;transition:transform .9s ease}#book{width:100%}
@@ -149,7 +149,7 @@ function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx
 setInterval(center,120);center();
 let closing=false;
 function go(d){const i=pf.getCurrentPageIndex();
- if(mobile){const sl=document.getElementById('book-slice');const dest=i+d;if(sl)sl.style.opacity=(dest>0&&dest<5)?'1':'0'}
+ if(mobile){const sl=document.getElementById('book-slice');const dest=i+d;if(sl)setTimeout(()=>{sl.style.opacity=(dest>0&&dest<5)?'1':'0'},450)}
  if(mobile&&d>0&&i===4&&!closing){closing=true;document.body.classList.add('hide-end');
   pf.flipNext();
   setTimeout(()=>{
