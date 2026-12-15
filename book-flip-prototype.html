@@ -24,6 +24,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000}
 .engraved .big{font-size:clamp(20px,3.4vw,34px);margin:0 0 18px}
 .engraved .small{font-size:clamp(11px,1.6vw,15px);font-style:normal;line-height:2}
 .stroke{width:46%;height:7px;margin:22px auto;border-radius:15px;background:linear-gradient(90deg,transparent,#8e1f2f 18%,#b32438 55%,transparent);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.7)}
+.song-page{justify-content:flex-start;padding-top:30px}.song-page .facade{margin-top:14px}
 </style></head><body>
 <h1>Discography</h1>
 <div id="book-wrap"><div id="book"></div></div>
@@ -39,15 +40,20 @@ const songs=[
 const bookEl=document.getElementById('book');
 function page(html,cls,hard){const d=document.createElement('div');d.className='page '+(cls||'');if(hard)d.dataset.density='hard';d.innerHTML=html;bookEl.appendChild(d);return d}
 page('<img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover">','cover',true);
+const mobile=window.innerWidth<=640;
+function playerHTML(s){return `<div class="facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div>`}
 songs.forEach((s,i)=>{
- page(`<div class="inner"><div class="facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`);
- page(`<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`);
+ if(mobile){page(`<div class="inner song-page"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${playerHTML(s)}</div>`)}
+ else{
+  page(`<div class="inner">${playerHTML(s)}</div>`);
+  page(`<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`);
+ }
 });
 page('<div class="inner engraved"><p class="big">The End</p><p class="small">A Dark Anthology<br>Cosmin Hattwig</p></div>','back-cover',true);
 const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true});
 pf.loadFromHTML(document.querySelectorAll('.page'));
 const pos=document.getElementById('pos');
-function upd(){const i=pf.getCurrentPageIndex();const n=i===0?1:(i>=9?6:Math.ceil(i/2)+1);pos.textContent=n+' / 6'}
+function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6'}
 pf.on('flip',upd);upd();
 const wrap=document.getElementById('book-wrap');let lastIdx=-1;
 function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx=i;
