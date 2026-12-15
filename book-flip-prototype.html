@@ -47,7 +47,7 @@ page('<div class="inner engraved"><p class="big">The End</p><p class="small">A D
 const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true});
 pf.loadFromHTML(document.querySelectorAll('.page'));
 const pos=document.getElementById('pos');
-function upd(){pos.textContent=(pf.getCurrentPageIndex()+1)+' / '+pf.getPageCount()}
+function upd(){const i=pf.getCurrentPageIndex();const n=i===0?1:(i>=9?6:Math.ceil(i/2)+1);pos.textContent=n+' / 6'}
 pf.on('flip',upd);upd();
 const wrap=document.getElementById('book-wrap');let lastIdx=-1;
 function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx=i;
