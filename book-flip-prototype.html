@@ -19,9 +19,9 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000}
 .nav{display:flex;gap:18px;margin-top:22px;align-items:center}.nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
 .hint{opacity:.6;font-size:13px;margin-top:12px;letter-spacing:.08em}
 
-.back-cover{background-image:url('leather-texture.webp');background-size:cover;background-position:center;color:#c9b48a;border-radius:15px 4px 4px 15px;box-shadow:inset -30px 0 40px -18px rgba(0,0,0,.8)}
-.engraved{font-family:Cinzel,serif;text-align:center;letter-spacing:.32em;text-transform:uppercase;color:#a98f5f;text-shadow:0 1px 0 rgba(255,240,200,.28),0 -1px 2px rgba(0,0,0,.9)}
-.engraved .big{font-size:clamp(20px,3.4vw,34px);margin:0 0 18px}
+.back-cover{background-image:url('leather-texture.webp');background-size:cover;background-position:center;color:#c9b48a;border-radius:4px 15px 15px 4px;box-shadow:inset 30px 0 40px -18px rgba(0,0,0,.8),inset -6px 0 12px rgba(0,0,0,.55)}
+.engraved{font-family:Cinzel,serif;font-style:normal;text-align:center;letter-spacing:.32em;text-transform:uppercase;color:#a98f5f;text-shadow:0 1px 0 rgba(255,240,200,.28),0 -1px 2px rgba(0,0,0,.9)}
+.engraved .big{font-size:clamp(20px,3.4vw,34px);margin:0 0 18px;font-style:normal}.engraved p{font-style:normal}
 .engraved .small{font-size:clamp(11px,1.6vw,15px);font-style:normal;line-height:2}
 .stroke{width:46%;height:7px;margin:22px auto;border-radius:15px;background:linear-gradient(90deg,transparent,#8e1f2f 18%,#b32438 55%,transparent);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.7)}
 .song-page{justify-content:flex-start;padding-top:30px}.song-page .facade{margin-top:14px}
@@ -50,7 +50,7 @@ songs.forEach((s,i)=>{
  }
 });
 page('<div class="inner engraved"><p class="big">The End</p><p class="small">A Dark Anthology<br>Cosmin Hattwig</p></div>','back-cover',true);
-const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true});
+const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true,useMouseEvents:false});
 pf.loadFromHTML(document.querySelectorAll('.page'));
 const pos=document.getElementById('pos');
 function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6'}
@@ -61,6 +61,10 @@ function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx
  wrap.style.transform=i===0?'translateX(-25%)':(i===pf.getPageCount()-1?'translateX(25%)':'none')}
 setInterval(center,120);center();
 document.getElementById('next').onclick=()=>pf.flipNext();
+let tx=null,ty=null;
+bookEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+bookEl.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?pf.flipNext():pf.flipPrev();tx=null},{passive:true});
+bookEl.addEventListener('click',e=>{if(e.target.closest('a,iframe,.facade'))return;const r=bookEl.getBoundingClientRect();e.clientX<r.left+r.width/2?pf.flipPrev():pf.flipNext()});
 document.getElementById('prev').onclick=()=>pf.flipPrev();
 bookEl.addEventListener('click',e=>{
  const f=e.target.closest('.facade');
