@@ -36,7 +36,7 @@ iframe{width:100%;height:62%;border:0;border-radius:15px;background:#000}
 <h1>Discography</h1>
 <div class="book-wrap"><div class="book" id="book"></div></div>
 <div class="nav"><button onclick="turn(-1)">&#8249; Prev</button><span id="pos"></span><button onclick="turn(1)">Next &#8250;</button></div>
-<p class="hint">Swipe or use the buttons. Prototype only.</p>
+<p class="hint">Use the buttons to turn the page.</p>
 <script>
 const songs=[
 {title:"Waltz of the Crimson Herring",desc:"A smile in a dark room, elegance with something deliberately wrong beneath it.",note:"2023",spotify:"26NPZoPtmWgPuG97Nf5oQM",ytId:"tkVl06kyex0"},
@@ -75,5 +75,6 @@ book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouch
 function dust(){const r=book.getBoundingClientRect();for(let i=0;i<7;i++){const s=document.createElement('span');s.className='haze';const w=180+Math.random()*260;s.style.width=w+'px';s.style.height=(w*.45)+'px';s.style.left=(r.left+Math.random()*(r.width-w))+'px';s.style.top=(r.top-30+Math.random()*40)+'px';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(-30-Math.random()*60)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}}
 function play(el,id){el.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`}
 book.addEventListener('click',e=>{if(cur===0&&!e.target.closest('a,button,iframe'))turn(1)});
+if(window.innerWidth<=640)document.querySelector('.hint').textContent='Swipe to turn the page.';
 render();
 </script></body></html>
