@@ -140,7 +140,7 @@ page('<div class="bk-inner bk-engraved"><p class="big">The End</p><p class="smal
 const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true,useMouseEvents:false});
 pf.loadFromHTML(document.querySelectorAll('.bk-page'));
 const pos=document.getElementById('book-pos');
-function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6';const sl=document.getElementById('book-slice');if(sl)sl.style.opacity=(mobile&&i>0)?'1':'0'}
+function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6';const sl=document.getElementById('book-slice');if(sl)sl.style.opacity=(mobile&&i>0&&i<5)?'1':'0'}
 pf.on('flip',upd);upd();
 const wrap=document.getElementById('book-wrap');let lastIdx=-1;
 function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx=i;
