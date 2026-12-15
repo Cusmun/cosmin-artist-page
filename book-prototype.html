@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2a1420,#141a33 70%);color:#f3ead8;font-family:Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;overflow-x:hidden}
 h1{letter-spacing:.35em;font-weight:400;font-size:clamp(18px,4vw,28px);text-transform:uppercase}
-.book-wrap{perspective:2200px;width:min(920px,96vw)}
+.book-wrap{perspective:2200px;width:min(920px,96vw);transition:transform 1s ease}.book-wrap.closed{transform:translateX(-25%)}@media(max-width:640px){.book-wrap.closed{transform:none}}
 .book{position:relative;width:100%;aspect-ratio:16/10;transform-style:preserve-3d}
 .page{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;overflow:hidden;backface-visibility:hidden}
 .page.left{left:0;border-radius:15px 4px 4px 15px;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
@@ -25,6 +25,7 @@ iframe{width:100%;height:62%;border:0;border-radius:15px;background:#000}
 .nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
 .hint{opacity:.6;font-size:13px;margin-top:12px;letter-spacing:.08em}
 @media(max-width:640px){.book{aspect-ratio:4/5}.page,.flip{width:100%}.page.left{display:none}.flip{transform-origin:left center}}
+.dust{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(243,234,216,.75);pointer-events:none;animation:dust 1.6s ease-out forwards}@keyframes dust{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 </style></head><body>
 <h1>Discography</h1>
 <div class="book-wrap"><div class="book" id="book"></div></div>
@@ -53,17 +54,19 @@ function render(){
  const back = cur===0 ? `<div class="face back"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound.</p></div></div>`
    : `<div class="face back">${playerPage(songs[cur-1])}</div>`;
  html+=`<div class="flip" id="flip">${front}${back}</div>`;
- book.innerHTML=html;
+ book.innerHTML=html;document.querySelector('.book-wrap').classList.toggle('closed',cur===0);
  document.getElementById('pos').textContent=(cur+1)+' / '+total;
 }
 function turn(d){
  const n=Math.max(0,Math.min(total-1,cur+d)); if(n===cur)return;
  const flip=document.getElementById('flip');
- if(d>0){flip.classList.add('turned');setTimeout(()=>{cur=n;render()},920)}
+ if(d>0){if(cur===0)dust();flip.classList.add('turned');setTimeout(()=>{cur=n;render()},920)}
  else{cur=n;render();const f=document.getElementById('flip');f.style.transition='none';f.classList.add('turned');requestAnimationFrame(()=>{f.style.transition='';f.classList.remove('turned')})}
 }
 let sx=null;
 book.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)turn(dx<0?1:-1);sx=null},{passive:true});
+function dust(){const r=book.getBoundingClientRect();for(let i=0;i<70;i++){const s=document.createElement('span');s.className='dust';s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top+Math.random()*r.height)+'px';s.style.position='fixed';s.style.setProperty('--dx',(Math.random()*220-110)+'px');s.style.setProperty('--dy',(-40-Math.random()*160)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1700)}}
+book.addEventListener('click',e=>{if(cur===0&&!e.target.closest('a,button,iframe'))turn(1)});
 render();
 </script></body></html>
