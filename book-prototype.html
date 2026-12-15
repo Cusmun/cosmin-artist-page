@@ -74,7 +74,7 @@ book.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)turn(dx<0?1:-1);sx=null},{passive:true});
 function dust(){const r=book.getBoundingClientRect();for(let i=0;i<7;i++){const s=document.createElement('span');s.className='haze';const w=180+Math.random()*260;s.style.width=w+'px';s.style.height=(w*.45)+'px';s.style.left=(r.left+Math.random()*(r.width-w))+'px';s.style.top=(r.top-30+Math.random()*40)+'px';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(-30-Math.random()*60)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}}
 function play(el,id){el.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`}
-book.addEventListener('click',e=>{if(cur===0&&!e.target.closest('a,button,iframe'))turn(1)});
+book.addEventListener('click',e=>{if(e.target.closest('a,button,iframe,.facade'))return;const r=book.getBoundingClientRect();turn(e.clientX<r.left+r.width/2?-1:1)});
 if(window.innerWidth<=640)document.querySelector('.hint').textContent='Swipe to turn the page.';
 songs.forEach(s=>{const i=new Image();i.src=`thumb-${s.ytId}.webp`});
 render();
