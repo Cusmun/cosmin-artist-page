@@ -142,7 +142,7 @@ else if(a.href.includes('spotify.com')||a.href.includes('music.apple.com')||a.hr
 track('artist_open_in_click',{song:songs[i].title,url:a.href});});
 render();
 </script><script>
-var coverPage={piano:0,guitar:0},perPage=8;
+var coverPage={piano:0,guitar:0},perPage=(window.innerWidth<=640?4:8);window.addEventListener('resize',function(){var n=(window.innerWidth<=640?4:8);if(n!==perPage){perPage=n;paginate('piano');paginate('guitar');}});
 function showInstrument(which){document.getElementById('grid-piano').style.display=which==='piano'?'':'none';document.getElementById('grid-guitar').style.display=which==='guitar'?'':'none';document.getElementById('btn-piano').classList.toggle('active',which==='piano');document.getElementById('btn-guitar').classList.toggle('active',which==='guitar');var pp=document.getElementById('pager-piano'),pg=document.getElementById('pager-guitar');if(pp)pp.style.display=which==='piano'?'flex':'none';if(pg)pg.style.display=which==='guitar'?'flex':'none';}
 function paginate(which){var cards=[].slice.call(document.querySelectorAll('#grid-'+which+' .cover-card'));var pages=Math.ceil(cards.length/perPage);coverPage[which]=Math.max(0,Math.min(coverPage[which],pages-1));cards.forEach(function(c,i){c.style.display=(Math.floor(i/perPage)===coverPage[which]||c.classList.contains('playing'))?'':'none';});document.getElementById('page-'+which).textContent=(coverPage[which]+1)+' / '+pages;}
 function pageMove(which,d){coverPage[which]+=d;paginate(which);}
