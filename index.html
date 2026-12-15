@@ -149,7 +149,7 @@ function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx
 setInterval(center,120);center();
 let closing=false;
 function go(d){const i=pf.getCurrentPageIndex();
- if(mobile){const sl=document.getElementById('book-slice');const dest=i+d;if(sl)setTimeout(()=>{sl.style.opacity=(dest>0&&dest<5)?'1':'0'},450)}
+ if(mobile){const sl=document.getElementById('book-slice');const dest=i+d;if(sl)setTimeout(()=>{sl.style.opacity=(dest>0&&dest<5)?'1':'0'},860)}
  if(mobile&&d>0&&i===4&&!closing){closing=true;document.body.classList.add('hide-end');
   pf.flipNext();
   setTimeout(()=>{
