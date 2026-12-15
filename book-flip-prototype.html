@@ -69,14 +69,16 @@ let closing=false;
 function go(d){const i=pf.getCurrentPageIndex();
  if(mobile&&d>0&&i===4&&!closing){closing=true;
   pf.flipNext();
-  wrap.style.transition='transform .9s cubic-bezier(.4,0,.7,.4)';
-  wrap.style.transform='translateX(-85%)';
-  setTimeout(()=>{pf.turnToPage(5);upd();
-   wrap.style.transition='none';wrap.style.transform='translateX(-115%)';
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    wrap.style.transition='transform .65s cubic-bezier(.2,.7,.3,1)';
-    wrap.style.transform='none';closing=false;
-   }));
+  setTimeout(()=>{
+   wrap.style.transition='transform .45s cubic-bezier(.4,0,.7,.4)';
+   wrap.style.transform='translateX(-115%)';
+   setTimeout(()=>{pf.turnToPage(5);upd();
+    wrap.style.transition='none';wrap.style.transform='translateX(-115%)';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     wrap.style.transition='transform .65s cubic-bezier(.2,.7,.3,1)';
+     wrap.style.transform='none';closing=false;
+    }));
+   },470);
   },930);
   return}
  if(window.innerWidth>640){
