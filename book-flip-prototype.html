@@ -43,7 +43,7 @@ page('<img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover"
 const mobile=window.innerWidth<=640;
 function playerHTML(s){return `<div class="facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div>`}
 songs.forEach((s,i)=>{
- if(mobile){page(`<div class="inner song-page"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${playerHTML(s)}</div>`,'',i===songs.length-1)}
+ if(mobile){page(`<div class="inner song-page"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${playerHTML(s)}</div>`)}
  else{
   page(`<div class="inner">${playerHTML(s)}</div>`);
   page(`<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`,'',i===songs.length-1);
