@@ -7,11 +7,11 @@ h1{letter-spacing:.35em;font-weight:400;font-size:clamp(18px,4vw,28px);text-tran
 .page{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;overflow:hidden;backface-visibility:hidden}
 .page.left{left:0;border-radius:15px 4px 4px 15px;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
 .page.right{right:0;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
-.flip{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);z-index:5;will-change:transform}
+.flip{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);z-index:5}
 .flip.turned{transform:rotateY(-180deg)}
-.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#f1e5cb}
-.flip .front{border-radius:4px 15px 15px 4px;background:linear-gradient(105deg,#f6ecd7,#e9dcc0);opacity:1;color:#241a12;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
-.flip .back{transform:rotateY(180deg);-webkit-backface-visibility:hidden;border-radius:15px 4px 4px 15px;background:linear-gradient(255deg,#f6ecd7,#e9dcc0);opacity:1;color:#241a12;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);overflow:hidden}
+.flip .front{border-radius:4px 15px 15px 4px;background:linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
+.flip .back{transform:rotateY(180deg);-webkit-backface-visibility:hidden;border-radius:15px 4px 4px 15px;background:linear-gradient(255deg,#f6ecd7,#e9dcc0);color:#241a12;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
 .cover-face{background:#10182e !important;padding:0}
 .cover-face img{width:100%;height:100%;object-fit:cover;display:block}
 .inner{padding:clamp(14px,3.5vw,40px);height:100%;display:flex;flex-direction:column;justify-content:center}
@@ -32,7 +32,6 @@ iframe{width:100%;height:62%;border:0;border-radius:15px;background:#000}
 @media(max-width:640px){.facade{height:38%}}
 .haze{position:fixed;border-radius:50%;background:radial-gradient(ellipse,rgba(216,199,168,.28),transparent 70%);filter:blur(14px);pointer-events:none;animation:haze 2.4s ease-out forwards}
 @keyframes haze{to{transform:translate(var(--dx),var(--dy)) scale(1.9);opacity:0}}
-.flip{box-shadow:-18px 0 28px rgba(40,25,10,.28)}
 </style></head><body>
 <h1>Discography</h1>
 <div class="book-wrap"><div class="book" id="book"></div></div>
@@ -53,29 +52,22 @@ function render(){
  if(cur===0){html+=`<div class="page left" style="background:transparent;box-shadow:none"></div>`}
  else{html+=`<div class="page left">${playerPage(songs[cur-1])}</div>`}
  // static right page: next song description or end
- if(cur===0){html+=`<div class="page right cover-face"><img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover"></div>`}
- else if(cur<total-1){html+=`<div class="page right">${descPage(songs[cur],cur)}</div>`}
+ if(cur<total-1){html+=`<div class="page right">${descPage(songs[cur],cur)}</div>`}
  else{html+=`<div class="page right"><div class="inner"><p class="note">End</p><p>The book closes. The fog remains.</p></div></div>`}
+ // flipping sheet
+ const front = cur===0 ? `<div class="face front cover-face"><img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover"></div>`
+   : `<div class="face front">${descPage(songs[cur-1],cur-1)}</div>`;
+ const back = cur===0 ? `<div class="face back"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound.</p></div></div>`
+   : `<div class="face back">${playerPage(songs[cur-1])}</div>`;
+ html+=`<div class="flip" id="flip">${front}${back}</div>`;
  book.innerHTML=html;document.querySelector('.book-wrap').classList.toggle('closed',cur===0);
  document.getElementById('pos').textContent=(cur+1)+' / '+total;
 }
-let turning=false;
 function turn(d){
- if(turning)return;
  const n=Math.max(0,Math.min(total-1,cur+d)); if(n===cur)return;
- turning=true;
- const first=cur===0&&d>0;
- if(first)document.querySelector('.book-wrap').classList.remove('closed');
- book.style.transition='transform .45s ease,opacity .45s ease';
- book.style.transform='rotateY('+(d>0?-14:14)+'deg)';
- book.style.opacity='0';
- setTimeout(()=>{
-  cur=n;render();
-  book.style.transition='none';
-  book.style.transform='rotateY('+(d>0?14:-14)+'deg)';
-  requestAnimationFrame(()=>{book.style.transition='transform .45s ease,opacity .45s ease';book.style.transform='rotateY(0deg)';book.style.opacity='1';
-   setTimeout(()=>{turning=false;if(first)dust()},470)});
- },470);
+ const flip=document.getElementById('flip');
+ if(d>0){const first=cur===0;document.querySelector('.book-wrap').classList.remove('closed');flip.classList.add('turned');setTimeout(()=>{cur=n;render();if(first)dust()},920)}
+ else{cur=n;render();const f=document.getElementById('flip');f.style.transition='none';f.classList.add('turned');requestAnimationFrame(()=>{f.style.transition='';f.classList.remove('turned')})}
 }
 let sx=null;
 book.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
