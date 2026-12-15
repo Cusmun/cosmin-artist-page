@@ -26,6 +26,12 @@ iframe{width:100%;height:62%;border:0;border-radius:15px;background:#000}
 .hint{opacity:.6;font-size:13px;margin-top:12px;letter-spacing:.08em}
 @media(max-width:640px){.book{aspect-ratio:3/5}.page,.flip{width:100%}.page.left{display:none}.flip{transform-origin:left center}iframe{height:38%}.inner{justify-content:flex-start;padding-top:28px}}
 .dust{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(243,234,216,.75);pointer-events:none;animation:dust 1.8s ease-out forwards}@keyframes dust{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.facade{position:relative;width:100%;height:62%;border-radius:15px;overflow:hidden;cursor:pointer;background:#141a33}
+.facade img{width:100%;height:100%;object-fit:cover;opacity:.85;display:block}
+.facade span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f6ecd7;font-size:44px;text-shadow:0 2px 18px #000}
+@media(max-width:640px){.facade{height:38%}}
+.haze{position:fixed;border-radius:50%;background:radial-gradient(ellipse,rgba(216,199,168,.28),transparent 70%);filter:blur(14px);pointer-events:none;animation:haze 2.4s ease-out forwards}
+@keyframes haze{to{transform:translate(var(--dx),var(--dy)) scale(1.9);opacity:0}}
 </style></head><body>
 <h1>Discography</h1>
 <div class="book-wrap"><div class="book" id="book"></div></div>
@@ -38,8 +44,8 @@ const songs=[
 {title:"The Fog Descends",desc:"The fog is thickening your view. You're not alone. It watches.",note:"2024",spotify:"5uJlWUGWzwhLURqLPdNyZh",apple:"https://music.apple.com/us/album/the-fog-descends-single/1737539609",ytId:"-mjE5D7JL2M"},
 {title:"Untamed Skies",desc:"A light over the horizon. It's calling. Chase it.",note:"2024",spotify:"0ki7xybfzahFmfIezwEXbJ",ytId:"1l3nYezIkU4"}];
 const book=document.getElementById('book');let cur=0;const total=songs.length+1;
-function playerPage(s){return `<div class="inner"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${s.ytId}" allowfullscreen></iframe><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`}
-function descPage(s,i){const mob=window.innerWidth<=640;return `<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${mob?`<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${s.ytId}" allowfullscreen></iframe><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div>`:''}</div>`}
+function playerPage(s){return `<div class="inner"><div class="facade" onclick="play(this,'${s.ytId}')"><img src="https://i.ytimg.com/vi/${s.ytId}/hqdefault.jpg" alt=""><span>&#9654;</span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`}
+function descPage(s,i){const mob=window.innerWidth<=640;return `<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${mob?`<div class="facade" onclick="play(this,'${s.ytId}')"><img src="https://i.ytimg.com/vi/${s.ytId}/hqdefault.jpg" alt=""><span>&#9654;</span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div>`:''}</div>`}
 function render(){
  let html='';
  // static left page: previous song player or inside cover
@@ -66,7 +72,8 @@ function turn(d){
 let sx=null;
 book.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)turn(dx<0?1:-1);sx=null},{passive:true});
-function dust(){const r=book.getBoundingClientRect();for(let i=0;i<90;i++){const s=document.createElement('span');s.className='dust';const side=Math.random();let x,y;if(side<.4){x=r.left+Math.random()*r.width;y=r.top-6-Math.random()*18}else if(side<.7){x=r.left-8-Math.random()*22;y=r.top+Math.random()*r.height}else if(side<.9){x=r.right+8+Math.random()*22;y=r.top+Math.random()*r.height}else{x=r.left+Math.random()*r.width;y=r.bottom+6+Math.random()*16}s.style.left=x+'px';s.style.top=y+'px';s.style.position='fixed';s.style.width=s.style.height=(2+Math.random()*3)+'px';s.style.background='rgba(216,199,168,'+(.35+Math.random()*.45)+')';s.style.filter='blur(.6px)';s.style.setProperty('--dx',(Math.random()*90-45)+'px');s.style.setProperty('--dy',(18+Math.random()*70)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1800)}}
+function dust(){const r=book.getBoundingClientRect();for(let i=0;i<7;i++){const s=document.createElement('span');s.className='haze';const w=180+Math.random()*260;s.style.width=w+'px';s.style.height=(w*.45)+'px';s.style.left=(r.left+Math.random()*(r.width-w))+'px';s.style.top=(r.top-30+Math.random()*40)+'px';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--dy',(-30-Math.random()*60)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}}
+function play(el,id){el.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`}
 book.addEventListener('click',e=>{if(cur===0&&!e.target.closest('a,button,iframe'))turn(1)});
 render();
 </script></body></html>
