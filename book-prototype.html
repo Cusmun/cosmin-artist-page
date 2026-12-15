@@ -43,7 +43,7 @@ function descPage(s,i){const mob=window.innerWidth<=640;return `<div class="inne
 function render(){
  let html='';
  // static left page: previous song player or inside cover
- if(cur===0){html+=`<div class="page left"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound. Turn the page.</p></div></div>`}
+ if(cur===0){html+=`<div class="page left" style="background:transparent;box-shadow:none"></div>`}
  else{html+=`<div class="page left">${playerPage(songs[cur-1])}</div>`}
  // static right page: next song description or end
  if(cur<total-1){html+=`<div class="page right">${descPage(songs[cur],cur)}</div>`}
