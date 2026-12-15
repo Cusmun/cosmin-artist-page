@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Dark Anthology - page-flip prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2a1420,#141a33 70%);color:#f3ead8;font-family:Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;overflow-x:hidden}
+h1{letter-spacing:.35em;font-weight:400;font-size:clamp(18px,4vw,28px);text-transform:uppercase}
+#book{width:min(920px,96vw);margin:0 auto}
+.page{background:linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;overflow:hidden;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
+.page.--left{border-radius:15px 4px 4px 15px;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
+.cover{background:#10182e;padding:0}.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.inner{padding:clamp(14px,3.5vw,40px);height:100%;display:flex;flex-direction:column;justify-content:center}
+.inner h2{font-size:clamp(17px,3.2vw,30px);margin:0 0 10px;font-weight:400}
+.inner p{font-size:clamp(13px,2vw,18px);line-height:1.6;font-style:italic}
+.note{opacity:.65;font-style:normal!important;font-size:clamp(11px,1.6vw,14px)!important;letter-spacing:.12em;text-transform:uppercase}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.links a{color:#f6ecd7;background:#241a12;text-decoration:none;padding:9px 16px;border-radius:15px;font-size:14px}
+.facade{position:relative;width:100%;aspect-ratio:16/9;border-radius:15px;overflow:hidden;cursor:pointer;background:#141a33}
+.facade img{width:100%;height:100%;object-fit:cover;opacity:.85;display:block}
+.facade span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;background:rgba(20,20,20,.82);border-radius:15px;display:flex;align-items:center;justify-content:center}.facade span svg{width:22px;height:22px;fill:#fff}.facade:hover span{background:#f03}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000}
+.nav{display:flex;gap:18px;margin-top:22px;align-items:center}.nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
+.hint{opacity:.6;font-size:13px;margin-top:12px;letter-spacing:.08em}
+</style></head><body>
+<h1>Discography</h1>
+<div id="book"></div>
+<div class="nav"><button id="prev">&#8249; Prev</button><span id="pos"></span><button id="next">Next &#8250;</button></div>
+<p class="hint" id="hint">Click a page corner, drag, or use the buttons.</p>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+<script>
+const songs=[
+{title:"Waltz of the Crimson Herring",desc:"A smile in a dark room, elegance with something deliberately wrong beneath it.",note:"2023",spotify:"26NPZoPtmWgPuG97Nf5oQM",ytId:"tkVl06kyex0"},
+{title:"Whispers of Carpathia",desc:"Your fates have been written. Mercy is not on your side.",note:"Amadeus Composition Award, 2023",spotify:"2LaFoY0BFIOJba3pCCAiVe",ytId:"jhvXeYA6tU0"},
+{title:"The Fog Descends",desc:"The fog is thickening your view. You're not alone. It watches.",note:"2024",spotify:"5uJlWUGWzwhLURqLPdNyZh",apple:"https://music.apple.com/us/album/the-fog-descends-single/1737539609",ytId:"-mjE5D7JL2M"},
+{title:"Untamed Skies",desc:"A light over the horizon. It's calling. Chase it.",note:"2024",spotify:"0ki7xybfzahFmfIezwEXbJ",ytId:"1l3nYezIkU4"}];
+const bookEl=document.getElementById('book');
+function page(html,cls){const d=document.createElement('div');d.className='page '+(cls||'');d.innerHTML=html;bookEl.appendChild(d);return d}
+page('<img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover">','cover');
+songs.forEach((s,i)=>{
+ page(`<div class="inner"><div class="facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`);
+ page(`<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`);
+});
+page('<div class="inner"><p class="note">End</p><p>The book closes. The fog remains.</p></div>');
+const pf=new St.PageFlip(bookEl,{width:460,height:575,size:'stretch',minWidth:280,maxWidth:920,minHeight:380,maxHeight:700,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true});
+pf.loadFromHTML(document.querySelectorAll('.page'));
+const pos=document.getElementById('pos');
+function upd(){pos.textContent=(pf.getCurrentPageIndex()+1)+' / '+pf.getPageCount()}
+pf.on('flip',upd);upd();
+document.getElementById('next').onclick=()=>pf.flipNext();
+document.getElementById('prev').onclick=()=>pf.flipPrev();
+bookEl.addEventListener('click',e=>{
+ const f=e.target.closest('.facade');
+ if(f){e.stopPropagation();e.preventDefault();f.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`}
+ if(e.target.closest('a'))e.stopPropagation();
+},true);
+if(window.innerWidth<=640)document.getElementById('hint').textContent='Swipe to turn the page.';
+songs.forEach(s=>{const i=new Image();i.src=`thumb-${s.ytId}.webp`});
+</script></body></html>
