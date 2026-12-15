@@ -53,14 +53,9 @@ function render(){
  if(cur===0){html+=`<div class="page left" style="background:transparent;box-shadow:none"></div>`}
  else{html+=`<div class="page left">${playerPage(songs[cur-1])}</div>`}
  // static right page: next song description or end
- if(cur<total-1){html+=`<div class="page right">${descPage(songs[cur],cur)}</div>`}
+ if(cur===0){html+=`<div class="page right cover-face"><img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover"></div>`}
+ else if(cur<total-1){html+=`<div class="page right">${descPage(songs[cur],cur)}</div>`}
  else{html+=`<div class="page right"><div class="inner"><p class="note">End</p><p>The book closes. The fog remains.</p></div></div>`}
- // flipping sheet
- const front = cur===0 ? `<div class="face front cover-face"><img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover"></div>`
-   : `<div class="face front">${descPage(songs[cur-1],cur-1)}</div>`;
- const back = cur===0 ? `<div class="face back"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound.</p></div></div>`
-   : `<div class="face back">${playerPage(songs[cur-1])}</div>`;
- html+=`<div class="flip" id="flip">${front}${back}</div>`;
  book.innerHTML=html;document.querySelector('.book-wrap').classList.toggle('closed',cur===0);
  document.getElementById('pos').textContent=(cur+1)+' / '+total;
 }
