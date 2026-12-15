@@ -86,9 +86,8 @@ iframe.tall{height:315px}
 #discography .bk-links a{background:transparent;padding:6px;display:inline-flex}
 #discography .bk-links svg{width:34px;height:34px}
 body.hide-end .bk-back{visibility:hidden}
-#book-slice{display:none}
-@media(max-width:640px){#book-slice{display:block;position:absolute;left:-16px;top:0;bottom:0;width:26px;background-image:url('parchment-texture.webp');background-size:cover;border-radius:15px 4px 4px 15px;box-shadow:inset -14px 0 18px -8px rgba(60,40,20,.55),inset 6px 0 10px -6px rgba(60,40,20,.35);opacity:0;z-index:0}
-#book{position:relative;z-index:1}}
+@media(max-width:640px){.bk-songpage{background-image:linear-gradient(90deg,rgba(120,90,55,.35) 0,rgba(120,90,55,.12) 10px,rgba(60,40,20,.45) 22px,rgba(60,40,20,.08) 30px,transparent 38px),url('parchment-texture.webp');background-size:cover}
+.bk-songpage .bk-inner{padding-left:48px}}
 
 #book-wrap{width:min(760px,94vw);margin:0 auto;transition:transform .9s ease}#book{width:100%}
  .bk-page{background-image:url('parchment-texture.webp');background-size:cover;background-position:center;color:#241a12;overflow:hidden;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
@@ -114,7 +113,7 @@ body.hide-end .bk-back{visibility:hidden}
  .bk-song{justify-content:flex-start;padding-top:30px} .bk-song  .bk-facade{margin-top:14px}
 
 #book-wrap{position:relative}</style>
-<section id="discography"><div id="book-wrap"><div id="book-slice"></div><div id="book"></div></div>
+<section id="discography"><div id="book-wrap"><div id="book"></div></div>
 <div class="bk-nav"><button id="book-prev">&#8249; Prev</button><span id="book-pos"></span><button id="book-next">Next &#8250;</button></div>
 <p class="bk-hint" id="book-hint">Click a page or use the buttons.</p></section>
 <script src="https://cdn.jsdelivr.net/npm/@abasiakanmbat/stpageflip@2.1.0/dist/js/page-flip.browser.min.js"></script>
@@ -130,7 +129,7 @@ const mobile=window.innerWidth<=640;
 const bkIcons={spotify:'<svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.15a.75.75 0 1 1-.34-1.46c4.5-1.03 8.36-.57 11.5 1.36.34.2.45.66.24 1zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.2-1.97-8.08-2.54-11.87-1.4a.94.94 0 0 1-.54-1.8c4.33-1.31 9.72-.67 13.39 1.6.42.26.56.87.31 1.29zm.11-3.4C15.27 8.4 8.94 8.13 5.35 9.22a1.13 1.13 0 1 1-.66-2.16c4.1-1.24 11.03-.95 15.45 1.67a1.13 1.13 0 0 1-1.06 1.9z"/></svg>',apple:'<svg viewBox="0 0 24 24" fill="#241a12"><path d="M16.36 12.76c.03-2.1 1.72-3.1 1.8-3.15-.98-1.44-2.5-1.63-3.05-1.66-1.3-.13-2.53.77-3.19.77-.66 0-1.67-.75-2.75-.73-1.41.02-2.72.82-3.45 2.09-1.47 2.55-.38 6.33 1.06 8.4.7 1.02 1.54 2.16 2.64 2.12 1.06-.04 1.46-.68 2.74-.68s1.64.68 2.76.66c1.14-.02 1.86-1.04 2.56-2.06.8-1.18 1.14-2.32 1.16-2.38-.03-.01-2.22-.85-2.28-3.38zM14.16 6.6c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.26-.54.62-1.01 1.61-.88 2.56.94.07 1.9-.47 2.47-1.15z"/></svg>',youtube:'<svg viewBox="0 0 28 24"><rect x="1" y="3" width="26" height="18" rx="5" fill="#FF0000"/><path d="M11.5 8.2v7.6L18 12z" fill="#fff"/></svg>'};
 function playerHTML(s){return `<div class="bk-facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bk-links"><a target="_blank" rel="noopener" aria-label="Open in Spotify" title="Spotify" href="https://open.spotify.com/track/${s.spotify}">${bkIcons.spotify}</a>${s.apple?`<a target="_blank" rel="noopener" aria-label="Open in Apple Music" title="Apple Music" href="${s.apple}">${bkIcons.apple}</a>`:''}<a target="_blank" rel="noopener" aria-label="Open in YouTube" title="YouTube" href="https://www.youtube.com/watch?v=${s.ytId}">${bkIcons.youtube}</a></div>`}
 bookSongs.forEach((s,i)=>{
- if(mobile){page(`<div class="bk-inner bk-song"><p class="bk-note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${playerHTML(s)}</div>`,'',i===bookSongs.length-1)}
+ if(mobile){page(`<div class="bk-inner bk-song"><p class="bk-note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${playerHTML(s)}</div>`,'bk-songpage',i===bookSongs.length-1)}
  else{
   page(`<div class="bk-inner">${playerHTML(s)}</div>`);
   page(`<div class="bk-inner"><p class="bk-note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`,'',i===bookSongs.length-1);
@@ -140,7 +139,7 @@ page('<div class="bk-inner bk-engraved"><p class="big">The End</p><p class="smal
 const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true,useMouseEvents:false});
 pf.loadFromHTML(document.querySelectorAll('.bk-page'));
 const pos=document.getElementById('book-pos');
-function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6';const sl=document.getElementById('book-slice');if(sl)sl.style.opacity=(mobile&&i>0&&i<5)?'1':'0'}
+function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6'}
 pf.on('flip',upd);upd();
 const wrap=document.getElementById('book-wrap');let lastIdx=-1;
 function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx=i;
@@ -149,7 +148,6 @@ function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx
 setInterval(center,120);center();
 let closing=false;
 function go(d){const i=pf.getCurrentPageIndex();
- if(mobile){const sl=document.getElementById('book-slice');const dest=i+d;if(sl)setTimeout(()=>{sl.style.opacity=(dest>0&&dest<5)?'1':'0'},860)}
  if(mobile&&d>0&&i===4&&!closing){closing=true;document.body.classList.add('hide-end');
   pf.flipNext();
   setTimeout(()=>{
