@@ -60,12 +60,20 @@ function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx
  if(window.innerWidth<=640){wrap.style.transform='none';return}
  wrap.style.transform=i===0?'translateX(-25%)':(i===pf.getPageCount()-1?'translateX(25%)':'none')}
 setInterval(center,120);center();
-document.getElementById('next').onclick=()=>pf.flipNext();
+function go(d){const i=pf.getCurrentPageIndex();
+ if(window.innerWidth>640){
+  if(d>0&&i>=7)wrap.style.transform='translateX(25%)';
+  else if(d<0&&i>=9)wrap.style.transform='none';
+  else if(d>0&&i===0)wrap.style.transform='none';
+  else if(d<0&&i<=2)wrap.style.transform='translateX(-25%)';
+ }
+ d>0?pf.flipNext():pf.flipPrev()}
+document.getElementById('next').onclick=()=>go(1);
 let tx=null,ty=null;
 bookEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-bookEl.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?pf.flipNext():pf.flipPrev();tx=null},{passive:true});
-bookEl.addEventListener('click',e=>{if(e.target.closest('a,iframe,.facade'))return;const r=bookEl.getBoundingClientRect();e.clientX<r.left+r.width/2?pf.flipPrev():pf.flipNext()});
-document.getElementById('prev').onclick=()=>pf.flipPrev();
+bookEl.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?go(1):go(-1);tx=null},{passive:true});
+bookEl.addEventListener('click',e=>{if(e.target.closest('a,iframe,.facade'))return;const r=bookEl.getBoundingClientRect();e.clientX<r.left+r.width/2?go(-1):go(1)});
+document.getElementById('prev').onclick=()=>go(-1);
 bookEl.addEventListener('click',e=>{
  const f=e.target.closest('.facade');
  if(f){e.stopPropagation();e.preventDefault();f.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`}
