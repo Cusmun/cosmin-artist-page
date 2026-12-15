@@ -3,8 +3,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2a1420,#141a33 70%);color:#f3ead8;font-family:Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;overflow-x:hidden}
 h1{letter-spacing:.35em;font-weight:400;font-size:clamp(18px,4vw,28px);text-transform:uppercase}
-#book{width:min(760px,94vw);margin:0 auto}
-.page{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.16 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;overflow:hidden;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
+#book-wrap{width:min(760px,94vw);margin:0 auto;transition:transform .9s ease}#book{width:100%}
+.page{background-image:url('parchment-texture.webp');background-size:cover;background-position:center;color:#241a12;overflow:hidden;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
 .page.--left{border-radius:15px 4px 4px 15px;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
 .cover{background:#10182e;padding:0}.cover img{width:100%;height:100%;object-fit:cover;display:block}
 .inner{padding:clamp(14px,3.5vw,40px);height:100%;display:flex;flex-direction:column;justify-content:center}
@@ -19,14 +19,14 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000}
 .nav{display:flex;gap:18px;margin-top:22px;align-items:center}.nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
 .hint{opacity:.6;font-size:13px;margin-top:12px;letter-spacing:.08em}
 
-.back-cover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.02 0 0 0 0 0.03 0 0 0 0 0.08 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 40% 35%,#1b2748,#0d1428 75%);color:#c9b48a;border-radius:15px 4px 4px 15px;box-shadow:inset -30px 0 40px -18px rgba(0,0,0,.8)}
+.back-cover{background-image:url('leather-texture.webp');background-size:cover;background-position:center;color:#c9b48a;border-radius:15px 4px 4px 15px;box-shadow:inset -30px 0 40px -18px rgba(0,0,0,.8)}
 .engraved{font-family:Cinzel,serif;text-align:center;letter-spacing:.32em;text-transform:uppercase;color:#a98f5f;text-shadow:0 1px 0 rgba(255,240,200,.28),0 -1px 2px rgba(0,0,0,.9)}
 .engraved .big{font-size:clamp(20px,3.4vw,34px);margin:0 0 18px}
 .engraved .small{font-size:clamp(11px,1.6vw,15px);font-style:normal;line-height:2}
 .stroke{width:46%;height:7px;margin:22px auto;border-radius:15px;background:linear-gradient(90deg,transparent,#8e1f2f 18%,#b32438 55%,transparent);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.7)}
 </style></head><body>
 <h1>Discography</h1>
-<div id="book"></div>
+<div id="book-wrap"><div id="book"></div></div>
 <div class="nav"><button id="prev">&#8249; Prev</button><span id="pos"></span><button id="next">Next &#8250;</button></div>
 <p class="hint" id="hint">Click a page corner, drag, or use the buttons.</p>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
@@ -43,12 +43,17 @@ songs.forEach((s,i)=>{
  page(`<div class="inner"><div class="facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`);
  page(`<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`);
 });
-page('<div class="inner engraved"><p class="big">The End</p><div class="stroke"></div><p class="small">A Dark Anthology<br>Cosmin Hattwig</p></div>','back-cover',true);
+page('<div class="inner engraved"><p class="big">The End</p><p class="small">A Dark Anthology<br>Cosmin Hattwig</p></div>','back-cover',true);
 const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true});
 pf.loadFromHTML(document.querySelectorAll('.page'));
 const pos=document.getElementById('pos');
 function upd(){pos.textContent=(pf.getCurrentPageIndex()+1)+' / '+pf.getPageCount()}
 pf.on('flip',upd);upd();
+const wrap=document.getElementById('book-wrap');let lastIdx=-1;
+function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx=i;
+ if(window.innerWidth<=640){wrap.style.transform='none';return}
+ wrap.style.transform=i===0?'translateX(-25%)':(i===pf.getPageCount()-1?'translateX(25%)':'none')}
+setInterval(center,120);center();
 document.getElementById('next').onclick=()=>pf.flipNext();
 document.getElementById('prev').onclick=()=>pf.flipPrev();
 bookEl.addEventListener('click',e=>{
