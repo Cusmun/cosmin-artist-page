@@ -30,6 +30,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000}
 .closing-sheet{position:absolute;inset:0;z-index:20;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);pointer-events:none}
 .closing-sheet .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .closing-sheet .back{transform:rotateY(180deg)}.closing-sheet .page{width:100%!important;height:100%!important}
+body.hide-end .back-cover{visibility:hidden}
 </style></head><body>
 <h1>Discography</h1>
 <div id="book-wrap"><div id="book"></div></div>
@@ -67,12 +68,12 @@ function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx
 setInterval(center,120);center();
 let closing=false;
 function go(d){const i=pf.getCurrentPageIndex();
- if(mobile&&d>0&&i===4&&!closing){closing=true;
+ if(mobile&&d>0&&i===4&&!closing){closing=true;document.body.classList.add('hide-end');
   pf.flipNext();
   setTimeout(()=>{
    wrap.style.transition='transform .45s cubic-bezier(.4,0,.7,.4)';
    wrap.style.transform='translateX(-115%)';
-   setTimeout(()=>{pf.turnToPage(5);upd();
+   setTimeout(()=>{pf.turnToPage(5);upd();document.body.classList.remove('hide-end');
     wrap.style.transition='none';wrap.style.transform='translateX(-115%)';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
      wrap.style.transition='transform .65s cubic-bezier(.2,.7,.3,1)';
