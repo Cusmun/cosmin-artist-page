@@ -9,9 +9,9 @@ h1{letter-spacing:.35em;font-weight:400;font-size:clamp(18px,4vw,28px);text-tran
 .page.right{right:0;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
 .flip{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);z-index:5}
 .flip.turned{transform:rotateY(-180deg)}
-.flip .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);overflow:hidden}
 .flip .front{border-radius:4px 15px 15px 4px;background:linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
-.flip .back{transform:rotateY(180deg);border-radius:15px 4px 4px 15px;background:linear-gradient(255deg,#f6ecd7,#e9dcc0);color:#241a12;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
+.flip .back{transform:rotateY(180deg);-webkit-backface-visibility:hidden;border-radius:15px 4px 4px 15px;background:linear-gradient(255deg,#f6ecd7,#e9dcc0);color:#241a12;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
 .cover-face{background:#10182e !important;padding:0}
 .cover-face img{width:100%;height:100%;object-fit:cover;display:block}
 .inner{padding:clamp(14px,3.5vw,40px);height:100%;display:flex;flex-direction:column;justify-content:center}
@@ -78,5 +78,6 @@ function dust(){const r=book.getBoundingClientRect();for(let i=0;i<7;i++){const 
 function play(el,id){el.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`}
 book.addEventListener('click',e=>{if(cur===0&&!e.target.closest('a,button,iframe'))turn(1)});
 if(window.innerWidth<=640)document.querySelector('.hint').textContent='Swipe to turn the page.';
+songs.forEach(s=>{const i=new Image();i.src=`https://i.ytimg.com/vi/${s.ytId}/hqdefault.jpg`});
 render();
 </script></body></html>
