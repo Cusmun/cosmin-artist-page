@@ -35,10 +35,10 @@ iframe{width:100%;height:62%;border:0;border-radius:15px;background:#000}
 const songs=[
 {title:"Waltz of the Crimson Herring",desc:"A smile in a dark room, elegance with something deliberately wrong beneath it.",note:"2023",spotify:"26NPZoPtmWgPuG97Nf5oQM",ytId:"tkVl06kyex0"},
 {title:"Whispers of Carpathia",desc:"Your fates have been written. Mercy is not on your side.",note:"Amadeus Composition Award, 2023",spotify:"2LaFoY0BFIOJba3pCCAiVe",ytId:"jhvXeYA6tU0"},
-{title:"The Fog Descends",desc:"The fog is thickening your view. You're not alone. It watches.",note:"2024",spotify:"5uJlWUGWzwhLURqLPdNyZh",ytId:"-mjE5D7JL2M"},
+{title:"The Fog Descends",desc:"The fog is thickening your view. You're not alone. It watches.",note:"2024",spotify:"5uJlWUGWzwhLURqLPdNyZh",apple:"https://music.apple.com/us/album/the-fog-descends-single/1737539609",ytId:"-mjE5D7JL2M"},
 {title:"Untamed Skies",desc:"A light over the horizon. It's calling. Chase it.",note:"2024",spotify:"0ki7xybfzahFmfIezwEXbJ",ytId:"1l3nYezIkU4"}];
 const book=document.getElementById('book');let cur=0;const total=songs.length+1;
-function playerPage(s){return `<div class="inner"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${s.ytId}" allowfullscreen></iframe><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`}
+function playerPage(s){return `<div class="inner"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${s.ytId}" allowfullscreen></iframe><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`}
 function descPage(s,i){return `<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`}
 function render(){
  let html='';
