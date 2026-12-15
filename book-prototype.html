@@ -25,7 +25,7 @@ iframe{width:100%;height:62%;border:0;border-radius:15px;background:#000}
 .nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
 .hint{opacity:.6;font-size:13px;margin-top:12px;letter-spacing:.08em}
 @media(max-width:640px){.book{aspect-ratio:3/5}.page,.flip{width:100%}.page.left{display:none}.flip{transform-origin:left center}iframe{height:38%}.inner{justify-content:flex-start;padding-top:28px}}
-.dust{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(243,234,216,.75);pointer-events:none;animation:dust 1.6s ease-out forwards}@keyframes dust{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.dust{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(243,234,216,.75);pointer-events:none;animation:dust 1.8s ease-out forwards}@keyframes dust{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 </style></head><body>
 <h1>Discography</h1>
 <div class="book-wrap"><div class="book" id="book"></div></div>
@@ -60,13 +60,13 @@ function render(){
 function turn(d){
  const n=Math.max(0,Math.min(total-1,cur+d)); if(n===cur)return;
  const flip=document.getElementById('flip');
- if(d>0){if(cur===0)dust();flip.classList.add('turned');setTimeout(()=>{cur=n;render()},920)}
+ if(d>0){const first=cur===0;document.querySelector('.book-wrap').classList.remove('closed');flip.classList.add('turned');setTimeout(()=>{cur=n;render();if(first)dust()},920)}
  else{cur=n;render();const f=document.getElementById('flip');f.style.transition='none';f.classList.add('turned');requestAnimationFrame(()=>{f.style.transition='';f.classList.remove('turned')})}
 }
 let sx=null;
 book.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)turn(dx<0?1:-1);sx=null},{passive:true});
-function dust(){const r=book.getBoundingClientRect();for(let i=0;i<70;i++){const s=document.createElement('span');s.className='dust';s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top+Math.random()*r.height)+'px';s.style.position='fixed';s.style.setProperty('--dx',(Math.random()*220-110)+'px');s.style.setProperty('--dy',(-40-Math.random()*160)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1700)}}
+function dust(){const r=book.getBoundingClientRect();for(let i=0;i<90;i++){const s=document.createElement('span');s.className='dust';const side=Math.random();let x,y;if(side<.4){x=r.left+Math.random()*r.width;y=r.top-6-Math.random()*18}else if(side<.7){x=r.left-8-Math.random()*22;y=r.top+Math.random()*r.height}else if(side<.9){x=r.right+8+Math.random()*22;y=r.top+Math.random()*r.height}else{x=r.left+Math.random()*r.width;y=r.bottom+6+Math.random()*16}s.style.left=x+'px';s.style.top=y+'px';s.style.position='fixed';s.style.width=s.style.height=(2+Math.random()*3)+'px';s.style.background='rgba(216,199,168,'+(.35+Math.random()*.45)+')';s.style.filter='blur(.6px)';s.style.setProperty('--dx',(Math.random()*90-45)+'px');s.style.setProperty('--dy',(18+Math.random()*70)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1800)}}
 book.addEventListener('click',e=>{if(cur===0&&!e.target.closest('a,button,iframe'))turn(1)});
 render();
 </script></body></html>
