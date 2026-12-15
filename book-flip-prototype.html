@@ -29,7 +29,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000}
 #book-wrap{position:relative}
 .closing-sheet{position:absolute;inset:0;z-index:20;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);pointer-events:none}
 .closing-sheet .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.closing-sheet .back{transform:rotateY(180deg)}
+.closing-sheet .back{transform:rotateY(180deg)}.closing-sheet .page{width:100%!important;height:100%!important}
 </style></head><body>
 <h1>Discography</h1>
 <div id="book-wrap"><div id="book"></div></div>
@@ -62,7 +62,7 @@ function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=
 pf.on('flip',upd);upd();
 const wrap=document.getElementById('book-wrap');let lastIdx=-1;
 function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx=i;
- if(window.innerWidth<=640){wrap.style.transform='none';return}
+ if(window.innerWidth<=640){return}
  wrap.style.transform=i===0?'translateX(-25%)':(i===pf.getPageCount()-1?'translateX(25%)':'none')}
 setInterval(center,120);center();
 let closing=false;
@@ -72,10 +72,10 @@ function go(d){const i=pf.getCurrentPageIndex();
   const sheet=document.createElement('div');sheet.className='closing-sheet';
   const front=document.createElement('div');front.className='face';front.appendChild(pages[4].cloneNode(true));
   const back=document.createElement('div');back.className='face back';back.appendChild(pages[5].cloneNode(true));
-  sheet.append(front,back);wrap.appendChild(sheet);
+  sheet.append(front,back);wrap.appendChild(sheet);bookEl.style.visibility='hidden';
   wrap.style.transition='transform .9s ease';
   requestAnimationFrame(()=>{sheet.style.transform='rotateY(-180deg)';wrap.style.transform='translateX(12%) scale(.88)'});
-  setTimeout(()=>{pf.turnToPage(5);sheet.remove();closing=false;upd()},930);
+  setTimeout(()=>{pf.turnToPage(5);bookEl.style.visibility='';sheet.remove();closing=false;upd()},930);
   return}
  if(mobile&&d<0&&i===5){wrap.style.transform='none'}
  if(window.innerWidth>640){
