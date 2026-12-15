@@ -86,6 +86,9 @@ iframe.tall{height:315px}
 #discography .bk-links a{background:transparent;padding:6px;display:inline-flex}
 #discography .bk-links svg{width:34px;height:34px}
 body.hide-end .bk-back{visibility:hidden}
+#book-slice{display:none}
+@media(max-width:640px){#book-slice{display:block;position:absolute;left:-16px;top:0;bottom:0;width:26px;background-image:url('parchment-texture.webp');background-size:cover;border-radius:15px 4px 4px 15px;box-shadow:inset -14px 0 18px -8px rgba(60,40,20,.55),inset 6px 0 10px -6px rgba(60,40,20,.35);opacity:0;transition:opacity .4s;z-index:0}
+#book{position:relative;z-index:1}}
 
 #book-wrap{width:min(760px,94vw);margin:0 auto;transition:transform .9s ease}#book{width:100%}
  .bk-page{background-image:url('parchment-texture.webp');background-size:cover;background-position:center;color:#241a12;overflow:hidden;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
@@ -111,7 +114,7 @@ body.hide-end .bk-back{visibility:hidden}
  .bk-song{justify-content:flex-start;padding-top:30px} .bk-song  .bk-facade{margin-top:14px}
 
 #book-wrap{position:relative}</style>
-<section id="discography"><div id="book-wrap"><div id="book"></div></div>
+<section id="discography"><div id="book-wrap"><div id="book-slice"></div><div id="book"></div></div>
 <div class="bk-nav"><button id="book-prev">&#8249; Prev</button><span id="book-pos"></span><button id="book-next">Next &#8250;</button></div>
 <p class="bk-hint" id="book-hint">Click a page or use the buttons.</p></section>
 <script src="https://cdn.jsdelivr.net/npm/@abasiakanmbat/stpageflip@2.1.0/dist/js/page-flip.browser.min.js"></script>
@@ -137,7 +140,7 @@ page('<div class="bk-inner bk-engraved"><p class="big">The End</p><p class="smal
 const pf=new St.PageFlip(bookEl,{width:380,height:475,size:'stretch',minWidth:260,maxWidth:760,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true,useMouseEvents:false});
 pf.loadFromHTML(document.querySelectorAll('.bk-page'));
 const pos=document.getElementById('book-pos');
-function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6'}
+function upd(){const i=pf.getCurrentPageIndex();const n=mobile?i+1:(i===0?1:(i>=9?6:Math.ceil(i/2)+1));pos.textContent=n+' / 6';const sl=document.getElementById('book-slice');if(sl)sl.style.opacity=(mobile&&i>0)?'1':'0'}
 pf.on('flip',upd);upd();
 const wrap=document.getElementById('book-wrap');let lastIdx=-1;
 function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx=i;
