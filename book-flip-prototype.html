@@ -35,7 +35,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000}
 <div id="book-wrap"><div id="book"></div></div>
 <div class="nav"><button id="prev">&#8249; Prev</button><span id="pos"></span><button id="next">Next &#8250;</button></div>
 <p class="hint" id="hint">Click a page or use the buttons.</p>
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@abasiakanmbat/stpageflip@2.1.0/dist/js/page-flip.browser.min.js"></script>
 <script>
 const songs=[
 {title:"Waltz of the Crimson Herring",desc:"A smile in a dark room, elegance with something deliberately wrong beneath it.",note:"2023",spotify:"26NPZoPtmWgPuG97Nf5oQM",ytId:"tkVl06kyex0"},
@@ -48,7 +48,7 @@ page('<img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover"
 const mobile=window.innerWidth<=640;
 function playerHTML(s){return `<div class="facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a>${s.apple?`<a target="_blank" rel="noopener" href="${s.apple}">Apple Music</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div>`}
 songs.forEach((s,i)=>{
- if(mobile){page(`<div class="inner song-page"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${playerHTML(s)}</div>`)}
+ if(mobile){page(`<div class="inner song-page"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p>${playerHTML(s)}</div>`,'',i===songs.length-1)}
  else{
   page(`<div class="inner">${playerHTML(s)}</div>`);
   page(`<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`,'',i===songs.length-1);
@@ -65,19 +65,7 @@ function center(){const i=pf.getCurrentPageIndex();if(i===lastIdx)return;lastIdx
  if(window.innerWidth<=640){return}
  wrap.style.transform=i===0?'translateX(-25%)':(i===pf.getPageCount()-1?'translateX(25%)':'none')}
 setInterval(center,120);center();
-let closing=false;
 function go(d){const i=pf.getCurrentPageIndex();
- if(mobile&&d>0&&i===4&&!closing){closing=true;
-  const pages=bookEl.querySelectorAll('.page');
-  const sheet=document.createElement('div');sheet.className='closing-sheet';
-  const front=document.createElement('div');front.className='face';front.appendChild(pages[4].cloneNode(true));
-  const back=document.createElement('div');back.className='face back';back.appendChild(pages[5].cloneNode(true));
-  sheet.append(front,back);wrap.appendChild(sheet);bookEl.style.visibility='hidden';
-  wrap.style.transition='transform .9s ease';
-  requestAnimationFrame(()=>{sheet.style.transform='rotateY(-180deg)';wrap.style.transform='translateX(12%) scale(.88)'});
-  setTimeout(()=>{pf.turnToPage(5);bookEl.style.visibility='';sheet.remove();closing=false;upd()},930);
-  return}
- if(mobile&&d<0&&i===5){wrap.style.transform='none'}
  if(window.innerWidth>640){
   if(d>0&&i>=7)wrap.style.transform='translateX(25%)';
   else if(d<0&&i>=9)wrap.style.transform='none';
