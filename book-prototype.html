@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark only"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Dark Anthology - book prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2a1420,#141a33 70%);color:#f3ead8;font-family:Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;overflow-x:hidden}
+h1{letter-spacing:.35em;font-weight:400;font-size:clamp(18px,4vw,28px);text-transform:uppercase}
+.book-wrap{perspective:2200px;width:min(920px,96vw)}
+.book{position:relative;width:100%;aspect-ratio:16/10;transform-style:preserve-3d}
+.page{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;overflow:hidden;backface-visibility:hidden}
+.page.left{left:0;border-radius:15px 4px 4px 15px;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
+.page.right{right:0;border-radius:4px 15px 15px 4px;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
+.flip{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);z-index:5}
+.flip.turned{transform:rotateY(-180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.flip .front{border-radius:4px 15px 15px 4px;background:linear-gradient(105deg,#f6ecd7,#e9dcc0);color:#241a12;box-shadow:inset 28px 0 34px -18px rgba(60,40,20,.45)}
+.flip .back{transform:rotateY(180deg);border-radius:15px 4px 4px 15px;background:linear-gradient(255deg,#f6ecd7,#e9dcc0);color:#241a12;box-shadow:inset -28px 0 34px -18px rgba(60,40,20,.45)}
+.cover-face{background:#10182e !important;padding:0}
+.cover-face img{width:100%;height:100%;object-fit:cover;display:block}
+.inner{padding:clamp(14px,3.5vw,40px);height:100%;display:flex;flex-direction:column;justify-content:center}
+.inner h2{font-size:clamp(17px,3.2vw,30px);margin:0 0 10px;font-weight:400;letter-spacing:.04em}
+.inner p{font-size:clamp(13px,2vw,18px);line-height:1.6;font-style:italic}
+.note{opacity:.65;font-style:normal !important;font-size:clamp(11px,1.6vw,14px) !important;letter-spacing:.12em;text-transform:uppercase}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.links a{color:#f6ecd7;background:#241a12;text-decoration:none;padding:9px 16px;border-radius:15px;font-size:14px}
+iframe{width:100%;height:62%;border:0;border-radius:15px;background:#000}
+.nav{display:flex;gap:18px;margin-top:22px;align-items:center}
+.nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
+.hint{opacity:.6;font-size:13px;margin-top:12px;letter-spacing:.08em}
+@media(max-width:640px){.book{aspect-ratio:4/5}.page,.flip{width:100%}.page.left{display:none}.flip{transform-origin:left center}}
+</style></head><body>
+<h1>Discography</h1>
+<div class="book-wrap"><div class="book" id="book"></div></div>
+<div class="nav"><button onclick="turn(-1)">&#8249; Prev</button><span id="pos"></span><button onclick="turn(1)">Next &#8250;</button></div>
+<p class="hint">Swipe or use the buttons. Prototype only.</p>
+<script>
+const songs=[
+{title:"Waltz of the Crimson Herring",desc:"A smile in a dark room, elegance with something deliberately wrong beneath it.",note:"2023",spotify:"26NPZoPtmWgPuG97Nf5oQM",ytId:"tkVl06kyex0"},
+{title:"Whispers of Carpathia",desc:"Your fates have been written. Mercy is not on your side.",note:"Amadeus Composition Award, 2023",spotify:"2LaFoY0BFIOJba3pCCAiVe",ytId:"jhvXeYA6tU0"},
+{title:"The Fog Descends",desc:"The fog is thickening your view. You're not alone. It watches.",note:"2024",spotify:"5uJlWUGWzwhLURqLPdNyZh",ytId:"-mjE5D7JL2M"},
+{title:"Untamed Skies",desc:"A light over the horizon. It's calling. Chase it.",note:"2024",spotify:"0ki7xybfzahFmfIezwEXbJ",ytId:"1l3nYezIkU4"}];
+const book=document.getElementById('book');let cur=0;const total=songs.length+1;
+function playerPage(s){return `<div class="inner"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${s.ytId}" allowfullscreen></iframe><div class="links"><a target="_blank" rel="noopener" href="https://open.spotify.com/track/${s.spotify}">Spotify</a><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${s.ytId}">YouTube</a></div></div>`}
+function descPage(s,i){return `<div class="inner"><p class="note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p>${s.desc}</p></div>`}
+function render(){
+ let html='';
+ // static left page: previous song player or inside cover
+ if(cur===0){html+=`<div class="page left"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound. Turn the page.</p></div></div>`}
+ else{html+=`<div class="page left">${playerPage(songs[cur-1])}</div>`}
+ // static right page: next song description or end
+ if(cur<total-1){html+=`<div class="page right">${descPage(songs[cur],cur)}</div>`}
+ else{html+=`<div class="page right"><div class="inner"><p class="note">End</p><p>The book closes. The fog remains.</p></div></div>`}
+ // flipping sheet
+ const front = cur===0 ? `<div class="face front cover-face"><img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover"></div>`
+   : `<div class="face front">${descPage(songs[cur-1],cur-1)}</div>`;
+ const back = cur===0 ? `<div class="face back"><div class="inner"><p class="note">A Dark Anthology</p><p>Four short stories in sound.</p></div></div>`
+   : `<div class="face back">${playerPage(songs[cur-1])}</div>`;
+ html+=`<div class="flip" id="flip">${front}${back}</div>`;
+ book.innerHTML=html;
+ document.getElementById('pos').textContent=(cur+1)+' / '+total;
+}
+function turn(d){
+ const n=Math.max(0,Math.min(total-1,cur+d)); if(n===cur)return;
+ const flip=document.getElementById('flip');
+ if(d>0){flip.classList.add('turned');setTimeout(()=>{cur=n;render()},920)}
+ else{cur=n;render();const f=document.getElementById('flip');f.style.transition='none';f.classList.add('turned');requestAnimationFrame(()=>{f.style.transition='';f.classList.remove('turned')})}
+}
+let sx=null;
+book.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+book.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)turn(dx<0?1:-1);sx=null},{passive:true});
+render();
+</script></body></html>
