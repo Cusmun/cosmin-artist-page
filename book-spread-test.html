@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark only">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Dark Anthology - bleed test</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:radial-gradient(700px 500px at 50% 30%,rgba(200,30,45,.35),transparent 65%),linear-gradient(180deg,#3a0416,#560a14 55%,#2a0310);color:#f3ead8;font-family:Arial,Helvetica,sans-serif;text-align:center}
+.band{background:#fff;color:#111;padding:14px 0}.band h1{margin:0;letter-spacing:.35em;text-transform:uppercase;font-size:22px;font-weight:700}
+#discography{padding:34px 0 40px;overflow:hidden}
+#stage{position:relative;width:100vw;overflow:hidden}
+#book-wrap{width:200vw;margin-left:-100vw;position:relative}
+#book{width:100%}
+.bk-page{background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;background-position:center;color:#241a12;overflow:hidden;border-radius:0}
+.bk-cover{background:#10182e;padding:0}.bk-cover img{width:100%;height:100%;object-fit:cover;object-position:56% 50%;display:block}
+.bk-songpage{background-color:#efe3c8;background-image:none;box-shadow:inset 46px 0 54px -24px rgba(70,50,25,.55)}
+.bk-inner{padding:34px 8vw 26px 10vw;height:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:left}
+.bk-note{font-family:Cinzel,serif;letter-spacing:.28em;color:#6b5744;font-size:11px;text-transform:uppercase;margin:0 0 8px}
+.bk-inner h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;margin:0 0 8px}
+.bk-inner p.desc{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:500;font-style:italic;line-height:1.45;margin:0}
+.bk-facade{position:relative;width:100%;aspect-ratio:16/9;border-radius:15px;overflow:hidden;cursor:pointer;background:#141a33;margin-top:18px}
+.bk-facade img{width:100%;height:100%;object-fit:cover;opacity:.85;display:block}
+.bk-facade span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;background:rgba(20,20,20,.82);border-radius:15px;display:flex;align-items:center;justify-content:center}
+.bk-facade span svg{width:22px;height:22px;fill:#fff}
+.bk-links{display:flex;gap:10px;justify-content:center;margin-top:10px}.bk-links a{background:transparent;padding:6px;display:inline-flex}.bk-links svg{width:34px;height:34px}
+#discography iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#000;margin-top:18px}
+.bk-back{background-image:url('leather-texture.webp');background-size:cover;background-position:center;color:#c9b48a;border-radius:0;box-shadow:inset 40px 0 50px -20px rgba(0,0,0,.85)}
+.bk-engraved{font-family:Cinzel,serif;text-align:center;letter-spacing:.32em;text-transform:uppercase;color:#a98f5f;text-shadow:0 1px 0 rgba(255,240,200,.28),0 -1px 2px rgba(0,0,0,.9);justify-content:center;align-items:center;padding:34px 13vw}
+.bk-engraved .big{font-size:32px;margin:0 0 18px}.bk-engraved .small{font-size:12px;white-space:nowrap;line-height:2.2;margin:0}
+#edge{position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(90deg,rgba(0,0,0,.38),transparent 7vw),linear-gradient(-90deg,rgba(0,0,0,.30),transparent 5vw),linear-gradient(180deg,rgba(0,0,0,.28),transparent 36px),linear-gradient(0deg,rgba(0,0,0,.34),transparent 42px)}
+.bk-nav{display:flex;gap:18px;margin-top:22px;align-items:center;justify-content:center}
+.bk-nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
+.bk-hint{opacity:.65;font-size:13px;margin-top:12px;letter-spacing:.08em}
+</style></head><body>
+<div class="band"><h1>Discography</h1></div>
+<section id="discography">
+<div id="stage"><div id="book-wrap"><div id="book"></div></div></div>
+<div class="bk-nav"><button id="book-prev">&#8249; Prev</button><span id="book-pos"></span><button id="book-next">Next &#8250;</button></div>
+<p class="bk-hint">Spread bleed test. Swipe to turn the page.</p>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@abasiakanmbat/stpageflip@2.1.0/dist/js/page-flip.browser.min.js"></script>
+<script>(function(){
+const songs=[
+{title:"Whispers of Carpathia",desc:"Your fates have been written. Mercy is not on your side.",note:"Amadeus Composition Award, 2023",spotify:"2LaFoY0BFIOJba3pCCAiVe",ytId:"jhvXeYA6tU0"},
+{title:"Waltz of the Crimson Herring",desc:"A smile in a dark room, elegance with something deliberately wrong beneath it.",note:"2023",spotify:"26NPZoPtmWgPuG97Nf5oQM",ytId:"tkVl06kyex0"},
+{title:"The Fog Descends",desc:"The fog is thickening your view. You're not alone. It watches.",note:"2024",spotify:"5uJlWUGWzwhLURqLPdNyZh",apple:"https://music.apple.com/us/album/the-fog-descends-single/1737539609",ytId:"-mjE5D7JL2M"},
+{title:"Untamed Skies",desc:"A light over the horizon. It's calling. Chase it.",note:"2024",spotify:"0ki7xybfzahFmfIezwEXbJ",ytId:"1l3nYezIkU4"}];
+const icons={spotify:'<svg viewBox="0 0 24 24" fill="#241a12"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.15a.75.75 0 1 1-.34-1.46c4.5-1.03 8.36-.57 11.5 1.36.34.2.45.66.24 1zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.2-1.97-8.08-2.54-11.87-1.4a.94.94 0 0 1-.54-1.8c4.33-1.31 9.72-.67 13.39 1.6.42.26.56.87.31 1.29zm.11-3.4C15.27 8.4 8.94 8.13 5.35 9.22a1.13 1.13 0 1 1-.66-2.16c4.1-1.24 11.03-.95 15.45 1.67a1.13 1.13 0 0 1-1.06 1.9z"/></svg>',apple:'<svg viewBox="0 0 24 24" fill="#241a12"><path d="M16.36 12.76c.03-2.1 1.72-3.1 1.8-3.15-.98-1.44-2.5-1.63-3.05-1.66-1.3-.13-2.53.77-3.19.77-.66 0-1.67-.75-2.75-.73-1.41.02-2.72.82-3.45 2.09-1.47 2.55-.38 6.33 1.06 8.4.7 1.02 1.54 2.16 2.64 2.12 1.06-.04 1.46-.68 2.74-.68s1.64.68 2.76.66c1.14-.02 1.86-1.04 2.56-2.06.8-1.18 1.14-2.32 1.16-2.38-.03-.01-2.22-.85-2.28-3.38zM14.16 6.6c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.26-.54.62-1.01 1.61-.88 2.56.94.07 1.9-.47 2.47-1.15z"/></svg>',youtube:'<svg viewBox="0 0 28 24"><rect x="1" y="3" width="26" height="18" rx="5" fill="#241a12"/><path d="M11.5 8.2v7.6L18 12z" fill="#fff"/></svg>'};
+const bookEl=document.getElementById('book');
+function page(html,cls,hard){const d=document.createElement('div');d.className='bk-page '+(cls||'');if(hard)d.dataset.density='hard';d.innerHTML=html;bookEl.appendChild(d)}
+page('<img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover">','bk-cover',true);
+page('<div class="bk-inner"></div>','bk-songpage',false);
+songs.forEach((s,i)=>{
+ const player=`<div class="bk-facade" data-yt="${s.ytId}"><img src="thumb-${s.ytId}.webp" alt=""><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bk-links"><a target="_blank" rel="noopener" aria-label="Open in Spotify" href="https://open.spotify.com/track/${s.spotify}">${icons.spotify}</a>${s.apple?`<a target="_blank" rel="noopener" aria-label="Open in Apple Music" href="${s.apple}">${icons.apple}</a>`:''}<a target="_blank" rel="noopener" aria-label="Open in YouTube" href="https://www.youtube.com/watch?v=${s.ytId}">${icons.youtube}</a></div>`;
+ page(`<div class="bk-inner"><p class="bk-note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p class="desc">${s.desc}</p>${player}</div>`,'bk-songpage',false);
+ if(i<songs.length-1)page('<div class="bk-inner"></div>','bk-songpage',false);
+});
+page('<div class="bk-inner bk-engraved"><p class="big">The End</p><p class="small">A Dark Anthology<br>Cosmin Hattwig</p></div>','bk-back',true);
+const pf=new St.PageFlip(bookEl,{width:430,height:560,size:'stretch',minWidth:300,maxWidth:900,minHeight:400,maxHeight:1200,showCover:true,usePortrait:false,mobileScrollSupport:false,flippingTime:900,drawShadow:false,maxShadowOpacity:.45,showPageCorners:true,useMouseEvents:false});
+pf.loadFromHTML(document.querySelectorAll('.bk-page'));
+const pos=document.getElementById('book-pos');
+function upd(){const i=pf.getCurrentPageIndex();const n=i===0?1:(i>=9?6:Math.ceil(i/2)+1);pos.textContent=n+' / 6'}
+pf.on('flip',upd);upd();
+function go(d){d>0?pf.flipNext():pf.flipPrev()}
+document.getElementById('book-next').onclick=()=>go(1);
+document.getElementById('book-prev').onclick=()=>go(-1);
+let tx=null,ty=null;
+bookEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+bookEl.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?go(1):go(-1);tx=null},{passive:true});
+bookEl.addEventListener('click',e=>{
+ const f=e.target.closest('.bk-facade');
+ if(f){e.stopPropagation();e.preventDefault();f.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`;return}
+ if(e.target.closest('a')){e.stopPropagation();return}
+ const r=bookEl.getBoundingClientRect();e.clientX<r.left+r.width/2?go(-1):go(1);
+},true);
+})();</script></body></html>
