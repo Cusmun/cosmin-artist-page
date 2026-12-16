@@ -32,7 +32,7 @@
 </style></head><body>
 <div class="band"><h1>Discography</h1></div>
 <section id="discography">
-<div id="stage"><div id="book-wrap"><div id="book"></div></div><div id="edge"></div></div>
+<div id="stage"><div id="book-wrap"><div id="book"></div></div></div>
 <div class="bk-nav"><button id="book-prev">&#8249; Prev</button><span id="book-pos"></span><button id="book-next">Next &#8250;</button></div>
 <p class="bk-hint">Bleed test. Swipe to turn the page.</p>
 </section>
@@ -52,7 +52,7 @@ songs.forEach((s,i)=>{
  page(`<div class="bk-inner"><p class="bk-note">Chapter ${i+1} &middot; ${s.note}</p><h2>${s.title}</h2><p class="desc">${s.desc}</p>${player}</div>`,'bk-songpage',i===songs.length-1);
 });
 page('<div class="bk-inner bk-engraved"><p class="big">The End</p><p class="small">A Dark Anthology<br>Cosmin Hattwig</p></div>','bk-back',true);
-const pf=new St.PageFlip(bookEl,{width:430,height:560,size:'stretch',minWidth:300,maxWidth:900,minHeight:400,maxHeight:1200,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:true,maxShadowOpacity:.45,showPageCorners:true,useMouseEvents:false});
+const pf=new St.PageFlip(bookEl,{width:430,height:560,size:'stretch',minWidth:300,maxWidth:900,minHeight:400,maxHeight:1200,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:900,drawShadow:false,maxShadowOpacity:.45,showPageCorners:true,useMouseEvents:false});
 pf.loadFromHTML(document.querySelectorAll('.bk-page'));
 const pos=document.getElementById('book-pos');
 function upd(){pos.textContent=(pf.getCurrentPageIndex()+1)+' / 6'}
