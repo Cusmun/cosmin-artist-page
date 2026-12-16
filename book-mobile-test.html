@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Dark Anthology - mobile book test</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:radial-gradient(800px 500px at 50% 0%,rgba(200,30,45,.35),transparent 60%),linear-gradient(180deg,#3a0616,#560c14);color:#f3ead8;font-family:Arial,sans-serif;text-align:center;min-height:100vh}
+h1{letter-spacing:.35em;font-size:20px;margin:28px 0 8px}
+.stage{perspective:1600px;width:min(92vw,430px);margin:26px auto 10px;position:relative}
+.book{position:relative;width:100%;aspect-ratio:4/5;transform-style:preserve-3d;filter:drop-shadow(20px 28px 30px rgba(0,0,0,.6))}
+/* page stack under the book: ivory edges right + bottom */
+.book::before{content:'';position:absolute;right:-10px;top:12px;bottom:6px;width:12px;border-radius:0 4px 4px 0;background:repeating-linear-gradient(90deg,#e8dcc0 0 2px,#c9b992 2px 3px);z-index:0}
+.book::after{content:'';position:absolute;left:14px;right:4px;bottom:-9px;height:11px;border-radius:0 0 4px 4px;background:repeating-linear-gradient(180deg,#e8dcc0 0 2px,#c9b992 2px 3px);z-index:0}
+.page{position:absolute;inset:0;border-radius:3px 10px 10px 3px;overflow:hidden;transform-origin:left center;backface-visibility:hidden;transition:transform .9s cubic-bezier(.3,.1,.2,1),opacity .3s;box-shadow:inset 26px 0 32px -18px rgba(60,40,20,.55)}
+.page.flipped{transform:rotateY(-180deg);opacity:0;pointer-events:none}
+.page.current{z-index:5}
+.cover{background:#10182e}.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.spine{position:absolute;left:0;top:0;bottom:0;width:20px;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(255,255,255,.07) 45%,rgba(0,0,0,.55));z-index:6;pointer-events:none}
+.song{background:url('parchment-texture.webp') center/cover;color:#241a12;text-align:left;padding:26px 24px 20px 46px;box-sizing:border-box;display:flex;flex-direction:column}
+.note{font-family:Cinzel,serif;letter-spacing:.26em;font-size:11px;color:#6b5744;text-transform:uppercase;line-height:1.7}
+.song h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:8px 0 6px;line-height:1.05}
+.song p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.35;margin:4px 0 14px}
+.facade{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#141a33;cursor:pointer;margin:auto 0 10px}
+.facade img{width:100%;height:100%;object-fit:cover;display:block}
+.facade span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:46px;background:rgba(20,20,20,.85);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.links{display:flex;gap:18px;justify-content:center}.links a{color:#241a12;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.end{background:url('leather-texture.webp') center/cover;color:#c9b48a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Cinzel,serif;letter-spacing:.32em;text-transform:uppercase}
+.end .big{font-size:28px;margin-bottom:20px}.end .small{font-size:12px;line-height:2.2;text-align:center}
+.nav{display:flex;gap:18px;justify-content:center;align-items:center;margin:26px 0 8px}
+.nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer}
+.hint{opacity:.65;font-size:13px}
+</style></head><body>
+<h1>DISCOGRAPHY</h1>
+<div class="stage"><div class="book" id="book"><div class="spine"></div></div></div>
+<div class="nav"><button id="prev">&#8249; Prev</button><span id="pos"></span><button id="next">Next &#8250;</button></div>
+<p class="hint">Mobile book test. Swipe or use the buttons.</p>
+<script>
+var songs=[
+ {t:'Whispers of Carpathia',n:'Chapter 1 · Amadeus Composition Award, 2023',d:'Your fates have been written. Mercy is not on your side.',yt:'jhvXeYA6tU0',sp:'2LaFoY0BFIOJba3pCCAiVe'},
+ {t:'Waltz of the Crimson Herring',n:'Chapter 2 · 2023',d:'A smile in a dark room, elegance with something deliberately wrong beneath it.',yt:'tkVl06kyex0',sp:'26NPZoPtmWgPuG97Nf5oQM'},
+ {t:'The Fog Descends',n:'Chapter 3 · 2024',d:"The fog is thickening your view. You're not alone. It watches.",yt:'-mjE5D7JL2M',sp:'5uJlWUGWzwhLURqLPdNyZh'},
+ {t:'Untamed Skies',n:'Chapter 4 · 2024',d:"A light over the horizon. It's calling. Chase it.",yt:'1l3nYezIkU4',sp:'0ki7xybfzahFmfIezwEXbJ'}
+];
+var book=document.getElementById('book'),pages=[];
+function add(html,cls){var d=document.createElement('div');d.className='page '+cls;d.innerHTML=html;book.appendChild(d);pages.push(d);return d}
+add('<img src="a-dark-anthology-cover-cinzel.webp" alt="A Dark Anthology cover">','cover');
+songs.forEach(function(s){add('<div class="note">'+s.n+'</div><h2>'+s.t+'</h2><p>'+s.d+'</p><div class="facade" data-yt="'+s.yt+'"><img src="thumb-'+s.yt+'.webp" alt=""><span>&#9654;</span></div><div class="links"><a target="_blank" href="https://open.spotify.com/track/'+s.sp+'">Spotify</a><a target="_blank" href="https://www.youtube.com/watch?v='+s.yt+'">YouTube</a></div>','song')});
+add('<div class="big">The End</div><div class="small">A Dark Anthology<br>Cosmin Hattwig</div>','end');
+var i=0;
+function render(){pages.forEach(function(p,idx){p.classList.toggle('flipped',idx<i);p.classList.toggle('current',idx===i);p.style.zIndex=idx<i?idx:pages.length-idx});document.getElementById('pos').textContent=(i+1)+' / '+pages.length}
+function go(d){i=Math.max(0,Math.min(pages.length-1,i+d));render()}
+document.getElementById('next').onclick=function(){go(1)};
+document.getElementById('prev').onclick=function(){go(-1)};
+var x0=null;book.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+book.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null},{passive:true});
+book.addEventListener('click',function(e){var f=e.target.closest('.facade');if(f){f.innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/'+f.dataset.yt+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen style="border:0"></iframe>'}});
+render();
+</script></body></html>
