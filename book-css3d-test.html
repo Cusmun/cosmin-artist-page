@@ -78,7 +78,7 @@ kinds.forEach((k,i)=>{
  pivot.add(mesh);book.add(pivot);sheets.push(pivot);
 });
 const plateEl=document.createElement('div');
-plateEl.style.cssText='position:absolute;left:50%;top:58%;width:62vw;max-width:300px;transform:translate(-50%,-50%) perspective(700px) rotateX(16deg);z-index:6;text-align:center;color:#2b2118;font-family:Georgia,serif;pointer-events:auto;transition:opacity .25s';stage.appendChild(plateEl);
+plateEl.style.cssText='position:absolute;left:47%;top:68%;width:62vw;max-width:300px;transform:translate(-50%,-50%) perspective(700px) rotateX(16deg);z-index:6;text-align:center;color:#2b2118;font-family:Georgia,serif;pointer-events:auto;transition:opacity .25s';stage.appendChild(plateEl);
 plateEl.innerHTML='<div id="platePlayer" style="width:100%;aspect-ratio:16/9;background:#111;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;cursor:pointer">&#9654;</div><div style="margin-top:10px;display:flex;gap:24px;justify-content:center;font-size:19px;font-weight:bold"><a id="plateSpotify" target="_blank" rel="noopener" style="color:#2b2118">Spotify</a><a id="plateYoutube" target="_blank" rel="noopener" style="color:#2b2118">YouTube</a></div>';
 
 let plateState=-1;
