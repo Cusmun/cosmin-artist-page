@@ -4,19 +4,19 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:radial-gradient(700px 500px at 50% 30%,rgba(200,30,45,.35),transparent 65%),linear-gradient(180deg,#3a0416,#560a14 55%,#2a0310);color:#f3ead8;font-family:Arial,Helvetica,sans-serif;text-align:center}
 .band{background:#fff;color:#111;padding:14px 0}.band h1{margin:0;letter-spacing:.35em;text-transform:uppercase;font-size:22px}
-#stage{position:relative;width:100vw;height:min(122vw,640px);margin-top:34px;overflow:hidden;perspective:950px;perspective-origin:38% 50%}
+#stage{position:relative;width:100vw;height:min(104vw,560px);margin-top:34px;overflow:hidden;perspective:950px;perspective-origin:38% 50%}
 #book{position:absolute;inset:0;transition:transform .9s ease}
 .page{position:absolute;top:0;height:100%}
-#leftpage{left:-80vw;width:92vw;background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset -46px 0 54px -24px rgba(70,50,25,.55)}
-#rightbase{left:12vw;width:92vw;background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset 46px 0 54px -24px rgba(70,50,25,.55),0 0 46px rgba(255,214,150,.28)}
-.sheet{position:absolute;top:0;left:12vw;width:92vw;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.35,.05,.25,1)}
+#leftpage{left:-62vw;width:78vw;background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset -46px 0 54px -24px rgba(70,50,25,.55)}
+#rightbase{left:16vw;width:78vw;background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset 46px 0 54px -24px rgba(70,50,25,.55),0 0 46px rgba(255,214,150,.28)}
+.sheet{position:absolute;top:0;left:16vw;width:78vw;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.35,.05,.25,1)}
 .sheet.turned{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .face.back{transform:rotateY(180deg)}
 .ivory{background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset 46px 0 54px -24px rgba(70,50,25,.55),0 0 46px rgba(255,214,150,.28)}
 .ivory.backface{background-color:#e9dcbd;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset -46px 0 54px -24px rgba(70,50,25,.5)}
 .leather{background-color:#10182e;background-image:url('leather-texture.webp');background-size:cover;box-shadow:inset 40px 0 50px -20px rgba(0,0,0,.85),0 18px 44px rgba(0,0,0,.45)}
-#gutter{position:absolute;top:0;left:12vw;width:34px;height:100%;margin-left:-17px;background:linear-gradient(90deg,transparent,rgba(60,40,20,.38),transparent);pointer-events:none;z-index:40}
+#gutter{position:absolute;top:0;left:16vw;width:34px;height:100%;margin-left:-17px;background:linear-gradient(90deg,transparent,rgba(60,40,20,.38),transparent);pointer-events:none;z-index:40}
 .nav{display:flex;gap:18px;margin-top:22px;align-items:center;justify-content:center}
 .nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
 .hint{opacity:.65;font-size:13px;margin-top:12px;letter-spacing:.08em}
@@ -39,12 +39,12 @@ const sheets=kinds.map((k,i)=>{
  s.append(front,back);book.appendChild(s);return s;
 });
 // end board under everything on the right, revealed when last leaf turns, then book slides to centre it
-const end=document.createElement('div');end.className='page leather';end.style.cssText='left:12vw;width:92vw;z-index:0';book.insertBefore(end,book.children[2]);
+const end=document.createElement('div');end.className='page leather';end.style.cssText='left:16vw;width:78vw;z-index:0';book.insertBefore(end,book.children[2]);
 let state=0;const pos=document.getElementById('pos');
 function render(){
  sheets.forEach((s,i)=>{s.classList.toggle('turned',state>i);s.style.zIndex=state>i?10+i:30-i});
  // closed cover centred like before; open spread sliver; end board centred
- book.style.transform=state===0?'translateX(-8vw)':(state===5?'translateX(-8vw)':'none');
+ book.style.transform=state===0?'translateX(-5vw)':(state===5?'translateX(-5vw)':'none');
  pos.textContent=(state+1)+' / 6';
 }
 function go(d){state=Math.min(5,Math.max(0,state+d));render()}
