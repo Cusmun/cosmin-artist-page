@@ -66,11 +66,10 @@ function go(d){
  if(busy)return;const target=Math.min(5,Math.max(0,state+d));if(target===state)return;busy=true;
  // leaving the end state: slide the closed back cover out, restore the spread, slide back, then turn leaf back
  if(state===5&&d<0){
-  anim={slide:true,from:book.position.x,to:-2.6,start:performance.now(),dur:700,rotFrom:Math.PI,rotTo:0,onDone:()=>{
-   sheets.forEach(sh=>sh.visible=true);leftStack.visible=true;
-   book.position.x=-2.6;
+  slideTo(-2.6,700,()=>{
+   sheets.forEach(sh=>sh.visible=true);leftStack.visible=true;book.rotation.y=0;
    slideTo(-1.55,550,()=>{state=target;pos.textContent=(state+1)+' / 6';turn(d,target)});
-  }};
+  });
   return;
  }
  state=target;pos.textContent=(state+1)+' / 6';
@@ -84,10 +83,10 @@ function turn(d,target){
  anim={pivot,from,to,start:performance.now(),dur:1250,bookFrom,bookTo,onDone:()=>{
   if(target===5){
    // close: slide the whole spread out left, then return showing only the outside back cover, centred
-   anim={slide:true,from:book.position.x,to:-2.6,start:performance.now(),dur:800,rotFrom:0,rotTo:Math.PI,onDone:()=>{
-    sheets.forEach(sh=>sh.visible=false);leftStack.visible=false;
-    slideTo(1.26,650,()=>{busy=false});
-   }};
+   slideTo(-2.6,800,()=>{
+    sheets.forEach(sh=>sh.visible=false);leftStack.visible=false;book.rotation.y=0;
+    slideTo(-1.26,650,()=>{busy=false});
+   });
   }else busy=false;
  }};
 }
