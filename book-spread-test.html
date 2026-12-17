@@ -7,12 +7,12 @@
 .band{background:#fff;color:#111;padding:14px 0}.band h1{margin:0;letter-spacing:.35em;text-transform:uppercase;font-size:22px;font-weight:700}
 #discography{padding:34px 0 40px;overflow:hidden}
 #stage{position:relative;width:100vw;overflow:hidden}
-#book-wrap{width:200vw;margin-left:-100vw;position:relative;transition:transform .9s ease}
+#book-wrap{width:184vw;margin-left:-80vw;position:relative;transition:transform .9s ease;transform:translateX(-4.5%)}
 #book{width:100%}
 .bk-page{background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;background-position:center;color:#241a12;overflow:hidden;border-radius:0}
 .bk-cover{background:#10182e;padding:0}.bk-cover img{width:100%;height:100%;object-fit:cover;object-position:56% 50%;display:block}
 .bk-songpage{background-color:#efe3c8;background-image:none;box-shadow:inset 46px 0 54px -24px rgba(70,50,25,.55)}
-.bk-inner{padding:34px 8vw 26px 10vw;height:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:left}
+.bk-inner{padding:34px 10vw 26px 7vw;height:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:left}
 .bk-note{font-family:Cinzel,serif;letter-spacing:.28em;color:#6b5744;font-size:11px;text-transform:uppercase;margin:0 0 8px}
 .bk-inner h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;margin:0 0 8px}
 .bk-inner p.desc{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:500;font-style:italic;line-height:1.45;margin:0}
@@ -60,7 +60,7 @@ const pos=document.getElementById('book-pos');
 function upd(){const i=pf.getCurrentPageIndex();const n=i===0?1:(i>=9?6:Math.ceil(i/2)+1);pos.textContent=n+' / 6'}
 pf.on('flip',upd);upd();setTimeout(()=>{if(pf.update)pf.update()},350);
 const wrap=document.getElementById('book-wrap');
-function go(d){const i=pf.getCurrentPageIndex();if(d>0&&i>=7)wrap.style.transform='translateX(50%)';if(d<0&&i>=9)wrap.style.transform='none';d>0?pf.flipNext():pf.flipPrev()}
+function go(d){const i=pf.getCurrentPageIndex();if(d>0&&i===0)wrap.style.transform='none';if(d>0&&i>=7)wrap.style.transform='translateX(45%)';if(d<0&&i>=9)wrap.style.transform='none';if(d<0&&i<=2)wrap.style.transform='translateX(-4.5%)';d>0?pf.flipNext():pf.flipPrev()}
 document.getElementById('book-next').onclick=()=>go(1);
 document.getElementById('book-prev').onclick=()=>go(-1);
 let tx=null,ty=null;
