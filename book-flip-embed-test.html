@@ -15,7 +15,7 @@
 #links{margin-top:12px;display:flex;gap:18px;justify-content:center}
 #links a{color:#2b2118;font-weight:bold}
 #stage canvas{display:block}
-.nav{display:flex;gap:18px;margin-top:18px;align-items:center;justify-content:center}
+.nav{position:relative;z-index:20;display:flex;gap:18px;margin-top:18px;align-items:center;justify-content:center}
 .nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
 .hint{opacity:.65;font-size:13px;margin-top:12px;letter-spacing:.08em}
 #flipbook{position:absolute;left:6vw;top:6%;width:82vw;height:88%;z-index:5}
@@ -126,8 +126,8 @@ function turn(d,target){
 }
 const pf=new St.PageFlip(document.getElementById('flipbook'),{width:340,height:460,size:'stretch',minWidth:260,maxWidth:520,minHeight:340,maxHeight:560,showCover:true,usePortrait:true,mobileScrollSupport:false,flippingTime:1250,drawShadow:true,maxShadowOpacity:.45,showPageCorners:false,useMouseEvents:false});pf.loadFromHTML(document.querySelectorAll('.fpage'));
 document.querySelectorAll('.fplayer').forEach(el=>el.onclick=()=>{el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'});
-document.getElementById('next').onclick=()=>{if(!busy&&state<5){pf.flipNext();go(1)}};
-document.getElementById('prev').onclick=()=>{if(!busy&&state>0){pf.flipPrev();go(-1)}};
+document.getElementById('next').onclick=()=>{if(state<5){busy=false;pf.flipNext();go(1)}};
+document.getElementById('prev').onclick=()=>{if(state>0){busy=false;pf.flipPrev();go(-1)}};
 let tx=null,ty=null;
 stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?go(1):go(-1);tx=null},{passive:true});
