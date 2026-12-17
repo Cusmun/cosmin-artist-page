@@ -9,7 +9,7 @@
 .page{position:absolute;top:0;height:100%}
 #leftpage{left:-62vw;width:78vw;background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset -46px 0 54px -24px rgba(70,50,25,.55)}
 #rightbase{left:16vw;width:78vw;background-color:#efe3c8;background-image:url('parchment-texture.webp');background-size:cover;box-shadow:inset 46px 0 54px -24px rgba(70,50,25,.55),0 0 46px rgba(255,214,150,.28)}
-.sheet{position:absolute;top:0;left:16vw;width:78vw;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.35,.05,.25,1)}
+.sheet{position:absolute;top:0;left:16vw;width:78vw;height:100%;transform-origin:left center;overflow:hidden}
 .sheet.turned{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .face.back{transform:rotateY(180deg)}
@@ -33,25 +33,29 @@ const book=document.getElementById('book');
 // sheets in reading order: front board, four blank leaves, back board is the base revealed last
 const kinds=['board','leaf','leaf','leaf','leaf'];
 const sheets=kinds.map((k,i)=>{
- const s=document.createElement('div');s.className='sheet';s.style.zIndex=30-i;
- const front=document.createElement('div');front.className='face '+(k==='board'?'leather':'ivory');
- const back=document.createElement('div');back.className='face back '+(k==='board'?'ivory backface':'ivory backface');
- s.append(front,back);book.appendChild(s);return s;
+ const sh=document.createElement('div');sh.className='sheet '+(k==='board'?'leather':'ivory');sh.dataset.kind=k;sh.style.zIndex=30-i;
+ book.appendChild(sh);return sh;
 });
-// end board under everything on the right, revealed when last leaf turns, then book slides to centre it
 const end=document.createElement('div');end.className='page leather';end.style.cssText='left:16vw;width:78vw;z-index:0';book.insertBefore(end,book.children[2]);
-let state=0;const pos=document.getElementById('pos');
-function render(){
- sheets.forEach((s,i)=>{s.classList.toggle('turned',state>i);s.style.zIndex=state>i?10+i:30-i});
- // closed cover centred like before; open spread sliver; end board centred
+let state=0,busy=false;const pos=document.getElementById('pos');
+function place(){
  book.style.transform=state===0?'translateX(-5vw)':(state===5?'translateX(-5vw)':'none');
  pos.textContent=(state+1)+' / 6';
 }
-function go(d){state=Math.min(5,Math.max(0,state+d));render()}
+function go(d){
+ if(busy)return;const target=Math.min(5,Math.max(0,state+d));if(target===state)return;busy=true;
+ const idx=d>0?state:target;const sh=sheets[idx];
+ sh.style.zIndex=35;
+ const from=d>0?0:-180,to=d>0?-180:0;
+ const anim=sh.animate([{transform:'rotateY('+from+'deg)'},{transform:'rotateY('+to+'deg)'}],{duration:950,easing:'cubic-bezier(.35,.05,.25,1)',fill:'forwards'});
+ if(sh.dataset.kind==='board'){setTimeout(()=>{sh.className='sheet '+(d>0?'ivory backface':'leather')},475)}
+ state=target;place();
+ anim.onfinish=()=>{sh.style.transform='rotateY('+to+'deg)';sh.style.zIndex=d>0?10+idx:30-idx;busy=false};
+}
 document.getElementById('next').onclick=()=>go(1);
 document.getElementById('prev').onclick=()=>go(-1);
 let tx=null,ty=null;const stage=document.getElementById('stage');
 stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?go(1):go(-1);tx=null},{passive:true});
-render();
+place();
 </script></body></html>
