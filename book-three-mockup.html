@@ -43,7 +43,7 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.ShadowMater
 ground.rotation.x=-Math.PI/2;ground.position.y=-1.72;ground.receiveShadow=true;scene.add(ground);
 function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m}
 // left page stack (mostly off-screen, sliver visible) and right page stack
-book.add(box(W,H,0.16,pageEdge,-W/2,0,-0.10));
+const leftStack=box(W,H,0.16,pageEdge,-W/2,0,-0.10);leftStack.visible=false;book.add(leftStack);
 book.add(box(W,H,0.16,pageEdge, W/2,0,-0.10));
 // left board under stack, right end board under right stack revealed at end via stack thinning illusion: end board on top of right stack, hidden by leaves until last turn
 const endBoard=box(W+0.08,H+0.08,0.07,leather,W/2,0,0.02);book.add(endBoard);
@@ -53,7 +53,7 @@ book.add(box(0.16,H+0.08,0.30,leatherDark,0,0,-0.06));
 const sheets=[];
 const kinds=['board','leaf','leaf','leaf','leaf'];
 kinds.forEach((k,i)=>{
- const pivot=new THREE.Group();pivot.position.set(0,0,0.10+i*0.012);
+ const pivot=new THREE.Group();pivot.position.set(0,0,0.16-i*0.012);
  const thick=k==='board'?0.07:0.018;
  const mesh=box(W+(k==='board'?0.08:0),H+(k==='board'?0.08:0),thick,k==='board'?leather:parch,W/2,0,0);
  pivot.add(mesh);book.add(pivot);sheets.push(pivot);
@@ -68,7 +68,7 @@ function go(d){
  const bookFrom=book.position.x;
  const bookTo=target===0||target===5?-0.55:-0.85;
  anim={pivot,from,to,start:performance.now(),dur:1050,bookFrom,bookTo};
- state=target;pos.textContent=(state+1)+' / 6';
+ state=target;pos.textContent=(state+1)+' / 6';leftStack.visible=state>0;
 }
 document.getElementById('next').onclick=()=>go(1);
 document.getElementById('prev').onclick=()=>go(-1);
