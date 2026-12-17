@@ -24,7 +24,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(38,1,0.1,100);
-camera.position.set(0.4,2.6,7.4);camera.lookAt(0.35,-0.1,0);
+camera.position.set(0,2.4,8.2);camera.lookAt(0,-0.1,0);
 scene.add(new THREE.AmbientLight(0xfff2dd,0.85));
 const key=new THREE.DirectionalLight(0xffe6c4,2.2);key.position.set(3,5,4);key.castShadow=true;
 key.shadow.mapSize.set(1024,1024);scene.add(key);
@@ -32,12 +32,12 @@ const rim=new THREE.DirectionalLight(0xff9a7a,0.7);rim.position.set(-4,2,3);scen
 const loader=new THREE.TextureLoader();
 const leatherTex=loader.load('leather-texture.webp');leatherTex.colorSpace=THREE.SRGBColorSpace;
 const parchTex=loader.load('parchment-texture.webp');parchTex.colorSpace=THREE.SRGBColorSpace;
-const leather=new THREE.MeshStandardMaterial({map:leatherTex,color:0x8fa0c8,roughness:0.72,metalness:0.05});
+const leather=new THREE.MeshStandardMaterial({map:leatherTex,color:0x33415e,roughness:0.72,metalness:0.05});
 const leatherDark=new THREE.MeshStandardMaterial({color:0x10182e,roughness:0.8});
 const parch=new THREE.MeshStandardMaterial({map:parchTex,color:0xfff6e0,roughness:0.92,side:THREE.DoubleSide});
 const pageEdge=new THREE.MeshStandardMaterial({color:0xe8d9b8,roughness:0.95});
 const W=2.25,H=2.95;
-const book=new THREE.Group();book.rotation.x=-0.32;book.position.set(-1.55,-0.15,0);scene.add(book);
+const book=new THREE.Group();book.rotation.x=-0.32;book.position.set(-0.55,-0.15,0);scene.add(book);
 // ground shadow catcher
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.ShadowMaterial({opacity:0.34}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-1.72;ground.receiveShadow=true;scene.add(ground);
@@ -66,7 +66,7 @@ function go(d){
  const idx=d>0?state:target;const pivot=sheets[idx];
  const from=d>0?0:-Math.PI,to=d>0?-Math.PI:0;
  const bookFrom=book.position.x;
- const bookTo=target===0||target===5?-1.85:-1.55;
+ const bookTo=target===0||target===5?-0.55:-0.85;
  anim={pivot,from,to,start:performance.now(),dur:1050,bookFrom,bookTo};
  state=target;pos.textContent=(state+1)+' / 6';
 }
@@ -80,7 +80,7 @@ function resize(){
  renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
-book.position.x=-1.85;
+book.position.x=-0.55;
 function tick(now){
  requestAnimationFrame(tick);
  if(anim){
