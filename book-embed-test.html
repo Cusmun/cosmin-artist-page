@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark only">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empty book Three.js mockup</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:radial-gradient(700px 500px at 50% 30%,rgba(200,30,45,.35),transparent 65%),linear-gradient(180deg,#3a0416,#560a14 55%,#2a0310);color:#f3ead8;font-family:Arial,Helvetica,sans-serif;text-align:center}
+.band{background:#fff;color:#111;padding:14px 0}.band h1{margin:0;letter-spacing:.35em;text-transform:uppercase;font-size:22px}
+#stage{position:relative;width:100vw;height:min(108vw,580px);margin-top:26px;touch-action:pan-y}
+#content{position:absolute;left:9vw;top:7%;width:74vw;height:86%;padding:18px 14px;text-align:center;color:#2b2118;transition:opacity .25s;pointer-events:none}
+#content.on{pointer-events:auto}
+#content .chapter{font-family:Cinzel,serif;letter-spacing:.35em;font-size:11px;text-transform:uppercase}
+#content h2{font-family:"Cormorant Garamond",serif;font-size:30px;margin:8px 0 4px}
+#content p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;margin:0 0 12px}
+#player{width:100%;aspect-ratio:16/9;background:#111;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font-size:42px}
+#player iframe{width:100%;height:100%;border:0;border-radius:8px}
+#links{margin-top:12px;display:flex;gap:18px;justify-content:center}
+#links a{color:#2b2118;font-weight:bold}
+#stage canvas{display:block}
+.nav{display:flex;gap:18px;margin-top:18px;align-items:center;justify-content:center}
+.nav button{background:rgba(224,154,122,.25);color:#f7ead2;border:2px solid #e09a7a;border-radius:15px;padding:12px 30px;font-size:16px;letter-spacing:.15em;cursor:pointer;font-family:inherit}
+.hint{opacity:.65;font-size:13px;margin-top:12px;letter-spacing:.08em}
+</style></head><body>
+<div class="band"><h1>Discography</h1></div>
+<div id="stage"><div id="content"><div class="chapter" id="chapter"></div><h2 id="title"></h2><p id="desc"></p><div id="player">&#9654;</div><div id="links"><a id="spotify" target="_blank" rel="noopener">Spotify</a><a id="youtube" target="_blank" rel="noopener">YouTube</a></div></div></div>
+<div class="nav"><button id="prev">&#8249; Prev</button><span id="pos">1 / 6</span><button id="next">Next &#8250;</button></div>
+<p class="hint">Embedder test. Swipe to turn the page.</p>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+camera.position.set(0,3.4,7.6);camera.lookAt(0,-0.1,0);
+scene.add(new THREE.AmbientLight(0xfff2dd,0.85));
+const key=new THREE.DirectionalLight(0xffe6c4,2.2);key.position.set(1.2,6,5);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);scene.add(key);
+const rim=new THREE.DirectionalLight(0xff9a7a,0.7);rim.position.set(-4,2,3);scene.add(rim);
+const loader=new THREE.TextureLoader();
+const leatherTex=loader.load('leather-texture.webp');leatherTex.colorSpace=THREE.SRGBColorSpace;
+const parchTex=loader.load('parchment-texture.webp');parchTex.colorSpace=THREE.SRGBColorSpace;
+const leather=new THREE.MeshStandardMaterial({map:leatherTex,color:0x33415e,roughness:0.72,metalness:0.05});
+const leatherDark=new THREE.MeshStandardMaterial({color:0x10182e,roughness:0.8});
+const parch=new THREE.MeshStandardMaterial({map:parchTex,color:0xfff6e0,roughness:0.92,side:THREE.DoubleSide});
+const pageEdge=new THREE.MeshStandardMaterial({color:0xe8d9b8,roughness:0.95});
+const W=2.25,H=2.95;
+const book=new THREE.Group();book.rotation.x=-0.52;book.position.set(-2.08,-0.15,0);book.scale.setScalar(1.85);scene.add(book);
+// ground shadow catcher
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.ShadowMaterial({opacity:0.34}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-1.72;ground.receiveShadow=true;scene.add(ground);
+function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m}
+// left page stack (mostly off-screen, sliver visible) and right page stack
+const leftStack=box(W,H,0.16,leatherDark,-W/2,0,-0.10);book.add(leftStack);
+book.add(box(W,H,0.16,pageEdge, W/2,0,-0.10));
+// left board under stack, right end board under right stack revealed at end via stack thinning illusion: end board on top of right stack, hidden by leaves until last turn
+const endPivot=new THREE.Group();endPivot.position.set(0,0,0.05);const endBoard=box(W+0.08,H+0.08,0.07,leather,W/2,0,0);endPivot.add(endBoard);book.add(endPivot);
+// spine
+book.add(box(0.16,H+0.08,0.30,leatherDark,0,0,-0.06));
+// sheets: front board + four leaves, pivoting at spine, free edge toward camera
+const sheets=[];
+const kinds=['board','leaf','leaf','leaf','leaf'];
+kinds.forEach((k,i)=>{
+ const pivot=new THREE.Group();pivot.position.set(0,0,0.16-i*0.012);
+ let mesh;
+ if(k==='board'){mesh=box(W+0.08,H+0.08,0.07,leather,W/2,0,0)}
+ else{const g=new THREE.PlaneGeometry(W,H,28,1);g.translate(W/2,0,0);mesh=new THREE.Mesh(g,parch);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.base=g.attributes.position.array.slice()}
+ pivot.add(mesh);book.add(pivot);sheets.push(pivot);
+});
+let state=0,busy=false;const pos=document.getElementById('pos');
+let anim=null;
+function bendLeaf(pivot,amount){
+ const mesh=pivot.children[0];if(!mesh.userData.base)return;
+ const pos=mesh.geometry.attributes.position,base=mesh.userData.base,seg=28,ds=W/seg;
+ const xs=[0],zs=[0];let cx=0,cz=0;
+ for(let i=1;i<=seg;i++){const u=(i-0.5)/seg;const phi=amount*Math.pow(u,1.35);cx+=ds*Math.cos(phi);cz+=ds*Math.sin(phi);xs.push(cx);zs.push(cz)}
+ for(let i=0;i<pos.count;i++){const bx=base[i*3],by=base[i*3+1];const idx=Math.round(bx/W*seg);pos.setXYZ(i,xs[idx],by,zs[idx])}
+ pos.needsUpdate=true;mesh.geometry.computeVertexNormals();
+}
+function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function slideTo(x,dur,onDone){anim={slide:true,from:book.position.x,to:x,start:performance.now(),dur,onDone}}
+function go(d){
+ if(busy)return;const target=Math.min(5,Math.max(0,state+d));if(target===state)return;busy=true;
+ // leaving the end state: slide the closed back cover out, restore the spread, slide back, then turn leaf back
+ if(state===5&&d<0){
+  slideTo(-4.4,700,()=>{
+   sheets.forEach(sh=>sh.visible=true);leftStack.visible=true;endPivot.rotation.y=0;
+   slideTo(-2.28,550,()=>{state=target;pos.textContent=(state+1)+' / 6';turn(d,target)});
+  });
+  return;
+ }
+ state=target;pos.textContent=(state+1)+' / 6';
+ turn(d,target);
+}
+function turn(d,target){
+ const idx=d>0?target-1:target;const pivot=sheets[idx];
+ const from=d>0?0:-Math.PI,to=d>0?-Math.PI:0;
+ const bookFrom=book.position.x;
+ const bookTo=(target===0||target===1)?(target===0?-2.08:-2.28):bookFrom;
+ anim={pivot,from,to,start:performance.now(),dur:1250,bookFrom,bookTo,onDone:()=>{
+  if(target===5){
+   // close: slide the whole spread out left, then return showing only the outside back cover, centred
+   anim={endClose:true,start:performance.now(),dur:1100,from:book.position.x,onDone:()=>{
+    sheets.forEach(sh=>sh.visible=false);leftStack.visible=false;endPivot.rotation.y=0;
+    slideTo(-2.08,700,()=>{busy=false});
+   }};
+  }else busy=false;
+ }};
+}
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('prev').onclick=()=>go(-1);
+let tx=null,ty=null;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?go(1):go(-1);tx=null},{passive:true});
+const songs=[
+{chapter:'Chapter 1',title:'Whispers of Carpathia',desc:'Your fates have been written. Mercy is not on your side.',yt:'jhvXeYA6tU0',sp:'https://open.spotify.com/track/2LaFoY0BFIOJba3pCCAiVe'},
+{chapter:'Chapter 2',title:'Waltz of the Crimson Herring',desc:'A smile in a dark room, elegance with something deliberately wrong beneath it.',yt:'tkVl06kyex0',sp:'https://open.spotify.com/track/26NPZoPtmWgPuG97Nf5oQM'},
+{chapter:'Chapter 3',title:'The Fog Descends',desc:"The fog is thickening your view. You're not alone. It watches.",yt:'-mjE5D7JL2M',sp:'https://open.spotify.com/track/5uJlWUGWzwhLURqLPdNyZh'},
+{chapter:'Chapter 4',title:'Untamed Skies',desc:"A light over the horizon. It's calling. Chase it.",yt:'1l3nYezIkU4',sp:'https://open.spotify.com/track/0ki7xybfzahFmfIezwEXbJ'}];
+const content=document.getElementById('content'),player=document.getElementById('player');
+let shownState=-1;
+player.onclick=()=>{const song=songs[state-1];if(song)player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+song.yt+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'};
+function syncContent(){
+ const show=!busy&&state>=1&&state<=4;
+ content.style.opacity=show?'1':'0';content.classList.toggle('on',show);
+ if(show&&shownState!==state){shownState=state;const song=songs[state-1];
+  document.getElementById('chapter').textContent=song.chapter;
+  document.getElementById('title').textContent=song.title;
+  document.getElementById('desc').textContent=song.desc;
+  document.getElementById('spotify').href=song.sp;
+  document.getElementById('youtube').href='https://www.youtube.com/watch?v='+song.yt;
+  player.innerHTML='&#9654;';
+ }
+ if(!show)shownState=-1;
+}
+function resize(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+book.position.x=-2.08;
+function tick(now){
+ requestAnimationFrame(tick);
+ if(anim){
+  const t=Math.min(1,(now-anim.start)/anim.dur),e=ease(t);
+  if(anim.endClose){endPivot.rotation.y=-Math.PI*e;book.position.x=anim.from+(-6.2-anim.from)*e}else if(anim.slide){book.position.x=anim.from+(anim.to-anim.from)*e}
+  else{const ang=anim.from+(anim.to-anim.from)*e;anim.pivot.rotation.y=ang;if(anim.pivot.children[0].userData.base){bendLeaf(anim.pivot,-Math.sin(Math.min(1,e*1.15)*Math.PI)*0.95)}book.position.x=anim.bookFrom+(anim.bookTo-anim.bookFrom)*e}
+  if(t>=1){const cb=anim.onDone;anim=null;if(cb)cb();else busy=false}
+ }
+ sheets.forEach((sh,i)=>{const pr=Math.min(1,Math.max(0,-sh.rotation.y/Math.PI));sh.position.z=(i===0?0.16-pr*0.20:0.14-i*0.010+pr*0.03)});
+ const openAmt=Math.min(1,Math.max(0,-sheets[0].rotation.y/Math.PI));
+ leftStack.scale.x=Math.max(0.001,openAmt);leftStack.position.x=-W/2*openAmt;
+ syncContent();
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(tick);
+</script></body></html>
