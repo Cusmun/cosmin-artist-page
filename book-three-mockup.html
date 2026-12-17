@@ -46,7 +46,7 @@ function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d
 const leftStack=box(W,H,0.16,leatherDark,-W/2,0,-0.10);book.add(leftStack);
 book.add(box(W,H,0.16,pageEdge, W/2,0,-0.10));
 // left board under stack, right end board under right stack revealed at end via stack thinning illusion: end board on top of right stack, hidden by leaves until last turn
-const endBoard=box(W+0.08,H+0.08,0.07,leather,W/2,0,0.02);book.add(endBoard);
+const endPivot=new THREE.Group();endPivot.position.set(0,0,0.05);const endBoard=box(W+0.08,H+0.08,0.07,leather,W/2,0,0);endPivot.add(endBoard);book.add(endPivot);
 // spine
 book.add(box(0.16,H+0.08,0.30,leatherDark,0,0,-0.06));
 // sheets: front board + four leaves, pivoting at spine, free edge toward camera
@@ -76,7 +76,7 @@ function go(d){
  // leaving the end state: slide the closed back cover out, restore the spread, slide back, then turn leaf back
  if(state===5&&d<0){
   slideTo(-2.6,700,()=>{
-   sheets.forEach(sh=>sh.visible=true);leftStack.visible=true;book.rotation.y=0;
+   sheets.forEach(sh=>sh.visible=true);leftStack.visible=true;endPivot.rotation.y=0;
    slideTo(-1.55,550,()=>{state=target;pos.textContent=(state+1)+' / 6';turn(d,target)});
   });
   return;
@@ -92,10 +92,10 @@ function turn(d,target){
  anim={pivot,from,to,start:performance.now(),dur:1250,bookFrom,bookTo,onDone:()=>{
   if(target===5){
    // close: slide the whole spread out left, then return showing only the outside back cover, centred
-   slideTo(-2.6,800,()=>{
-    sheets.forEach(sh=>sh.visible=false);leftStack.visible=false;book.rotation.y=0;
+   anim={endClose:true,start:performance.now(),dur:1100,from:book.position.x,onDone:()=>{
+    sheets.forEach(sh=>sh.visible=false);leftStack.visible=false;endPivot.rotation.y=0;
     slideTo(-1.26,650,()=>{busy=false});
-   });
+   }};
   }else busy=false;
  }};
 }
@@ -114,7 +114,7 @@ function tick(now){
  requestAnimationFrame(tick);
  if(anim){
   const t=Math.min(1,(now-anim.start)/anim.dur),e=ease(t);
-  if(anim.slide){book.position.x=anim.from+(anim.to-anim.from)*e;if(anim.rotTo!==undefined)book.rotation.y=anim.rotFrom+(anim.rotTo-anim.rotFrom)*e}
+  if(anim.endClose){endPivot.rotation.y=-Math.PI*e;book.position.x=anim.from+(-2.15-anim.from)*e}else if(anim.slide){book.position.x=anim.from+(anim.to-anim.from)*e}
   else{const ang=anim.from+(anim.to-anim.from)*e;anim.pivot.rotation.y=ang;if(anim.pivot.children[0].userData.base){bendLeaf(anim.pivot,-Math.sin(Math.min(1,e*1.15)*Math.PI)*0.95)}book.position.x=anim.bookFrom+(anim.bookTo-anim.bookFrom)*e}
   if(t>=1){const cb=anim.onDone;anim=null;if(cb)cb();else busy=false}
  }
