@@ -92,10 +92,10 @@ function turn(d,target){
  anim={pivot,from,to,start:performance.now(),dur:1250,bookFrom,bookTo,onDone:()=>{
   if(target===5){
    // close: slide the whole spread out left, then return showing only the outside back cover, centred
-   slideTo(-6.2,900,()=>{
+   anim={endClose:true,start:performance.now(),dur:1100,from:book.position.x,onDone:()=>{
     sheets.forEach(sh=>sh.visible=false);leftStack.visible=false;endPivot.rotation.y=0;
     slideTo(-2.08,700,()=>{busy=false});
-   });
+   }};
   }else busy=false;
  }};
 }
@@ -114,7 +114,7 @@ function tick(now){
  requestAnimationFrame(tick);
  if(anim){
   const t=Math.min(1,(now-anim.start)/anim.dur),e=ease(t);
-  if(anim.endClose){endPivot.rotation.y=-Math.PI*e;book.position.x=anim.from+(-2.15-anim.from)*e}else if(anim.slide){book.position.x=anim.from+(anim.to-anim.from)*e}
+  if(anim.endClose){endPivot.rotation.y=-Math.PI*e;book.position.x=anim.from+(-6.2-anim.from)*e}else if(anim.slide){book.position.x=anim.from+(anim.to-anim.from)*e}
   else{const ang=anim.from+(anim.to-anim.from)*e;anim.pivot.rotation.y=ang;if(anim.pivot.children[0].userData.base){bendLeaf(anim.pivot,-Math.sin(Math.min(1,e*1.15)*Math.PI)*0.95)}book.position.x=anim.bookFrom+(anim.bookTo-anim.bookFrom)*e}
   if(t>=1){const cb=anim.onDone;anim=null;if(cb)cb();else busy=false}
  }
