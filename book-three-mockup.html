@@ -88,7 +88,7 @@ function turn(d,target){
  const idx=d>0?target-1:target;const pivot=sheets[idx];
  const from=d>0?0:-Math.PI,to=d>0?-Math.PI:0;
  const bookFrom=book.position.x;
- const bookTo=bookFrom;
+ const bookTo=(target===0||target===1)?(target===0?-1.26:-1.55):bookFrom;
  anim={pivot,from,to,start:performance.now(),dur:1250,bookFrom,bookTo,onDone:()=>{
   if(target===5){
    // close: slide the whole spread out left, then return showing only the outside back cover, centred
