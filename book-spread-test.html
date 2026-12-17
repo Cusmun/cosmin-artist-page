@@ -60,7 +60,7 @@ const pos=document.getElementById('book-pos');
 function upd(){const i=pf.getCurrentPageIndex();const n=i===0?1:(i>=9?6:Math.ceil(i/2)+1);pos.textContent=n+' / 6'}
 pf.on('flip',upd);upd();setTimeout(()=>{if(pf.update)pf.update()},350);
 const wrap=document.getElementById('book-wrap');
-function go(d){const i=pf.getCurrentPageIndex();if(d>0&&i>=8)wrap.style.transform='translateX(50%)';if(d<0&&i>=9)wrap.style.transform='none';d>0?pf.flipNext():pf.flipPrev()}
+function go(d){const i=pf.getCurrentPageIndex();if(d>0&&i>=7)wrap.style.transform='translateX(50%)';if(d<0&&i>=9)wrap.style.transform='none';d>0?pf.flipNext():pf.flipPrev()}
 document.getElementById('book-next').onclick=()=>go(1);
 document.getElementById('book-prev').onclick=()=>go(-1);
 let tx=null,ty=null;
