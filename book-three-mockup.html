@@ -43,7 +43,7 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,10),new THREE.ShadowMater
 ground.rotation.x=-Math.PI/2;ground.position.y=-1.72;ground.receiveShadow=true;scene.add(ground);
 function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m}
 // left page stack (mostly off-screen, sliver visible) and right page stack
-const leftStack=box(W,H,0.16,pageEdge,-W/2,0,-0.10);book.add(leftStack);
+const leftStack=box(W,H,0.16,leatherDark,-W/2,0,-0.10);book.add(leftStack);
 book.add(box(W,H,0.16,pageEdge, W/2,0,-0.10));
 // left board under stack, right end board under right stack revealed at end via stack thinning illusion: end board on top of right stack, hidden by leaves until last turn
 const endBoard=box(W+0.08,H+0.08,0.07,leather,W/2,0,0.02);book.add(endBoard);
@@ -69,7 +69,7 @@ function go(d){
   slideTo(-4.2,550,()=>{
    sheets.forEach(sh=>sh.visible=true);leftStack.visible=true;
    book.position.x=-4.2;
-   slideTo(-1.35,550,()=>{state=target;pos.textContent=(state+1)+' / 6';turn(d,target)});
+   slideTo(-1.62,550,()=>{state=target;pos.textContent=(state+1)+' / 6';turn(d,target)});
   });
   return;
  }
@@ -80,7 +80,7 @@ function turn(d,target){
  const idx=d>0?target-1:target;const pivot=sheets[idx];
  const from=d>0?0:-Math.PI,to=d>0?-Math.PI:0;
  const bookFrom=book.position.x;
- const bookTo=target===0?-1.10:-1.35;
+ const bookTo=target===0?-1.10:-1.62;
  anim={pivot,from,to,start:performance.now(),dur:1250,bookFrom,bookTo,onDone:()=>{
   if(target===5){
    // close: slide the whole spread out left, then return showing only the outside back cover, centred
