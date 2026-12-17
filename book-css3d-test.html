@@ -80,7 +80,7 @@ kinds.forEach((k,i)=>{
 const plateEl=document.createElement('div');
 plateEl.style.cssText='width:300px;height:215px;text-align:center;color:#2b2118;font-family:Georgia,serif;pointer-events:auto';
 plateEl.innerHTML='<div id="platePlayer" style="width:300px;height:169px;background:#111;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;cursor:pointer">&#9654;</div><div style="margin-top:10px;display:flex;gap:24px;justify-content:center;font-size:19px;font-weight:bold"><a id="plateSpotify" target="_blank" rel="noopener" style="color:#2b2118">Spotify</a><a id="plateYoutube" target="_blank" rel="noopener" style="color:#2b2118">YouTube</a></div>';
-const plate=new CSS3DObject(plateEl);plate.scale.setScalar(0.0058);plate.position.set(W/2,-0.42,0.30);book.add(plate);
+const plate=new CSS3DObject(plateEl);plate.scale.setScalar(0.0107);plate.position.set(-0.20,-0.83,0.55);plate.rotation.x=-0.52;scene.add(plate);
 let plateState=-1;
 plateEl.querySelector('#platePlayer').onclick=()=>{const song=songs[state-1];if(song)plateEl.querySelector('#platePlayer').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+song.yt+'?autoplay=1&rel=0" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'};
 let state=0,busy=false;const pos=document.getElementById('pos');
