@@ -54,12 +54,21 @@ const sheets=[];
 const kinds=['board','leaf','leaf','leaf','leaf'];
 kinds.forEach((k,i)=>{
  const pivot=new THREE.Group();pivot.position.set(0,0,0.16-i*0.012);
- const thick=k==='board'?0.07:0.018;
- const mesh=box(W+(k==='board'?0.08:0),H+(k==='board'?0.08:0),thick,k==='board'?leather:parch,W/2,0,0);
+ let mesh;
+ if(k==='board'){mesh=box(W+0.08,H+0.08,0.07,leather,W/2,0,0)}
+ else{const g=new THREE.PlaneGeometry(W,H,28,1);g.translate(W/2,0,0);mesh=new THREE.Mesh(g,parch);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.base=g.attributes.position.array.slice()}
  pivot.add(mesh);book.add(pivot);sheets.push(pivot);
 });
 let state=0,busy=false;const pos=document.getElementById('pos');
 let anim=null;
+function bendLeaf(pivot,amount){
+ const mesh=pivot.children[0];if(!mesh.userData.base)return;
+ const pos=mesh.geometry.attributes.position,base=mesh.userData.base,seg=28,ds=W/seg;
+ const xs=[0],zs=[0];let cx=0,cz=0;
+ for(let i=1;i<=seg;i++){const u=(i-0.5)/seg;const phi=amount*Math.pow(u,1.35);cx+=ds*Math.cos(phi);cz+=ds*Math.sin(phi);xs.push(cx);zs.push(cz)}
+ for(let i=0;i<pos.count;i++){const bx=base[i*3],by=base[i*3+1];const idx=Math.round(bx/W*seg);pos.setXYZ(i,xs[idx],by,zs[idx])}
+ pos.needsUpdate=true;mesh.geometry.computeVertexNormals();
+}
 function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function slideTo(x,dur,onDone){anim={slide:true,from:book.position.x,to:x,start:performance.now(),dur,onDone}}
 function go(d){
@@ -106,7 +115,7 @@ function tick(now){
  if(anim){
   const t=Math.min(1,(now-anim.start)/anim.dur),e=ease(t);
   if(anim.slide){book.position.x=anim.from+(anim.to-anim.from)*e;if(anim.rotTo!==undefined)book.rotation.y=anim.rotFrom+(anim.rotTo-anim.rotFrom)*e}
-  else{anim.pivot.rotation.y=anim.from+(anim.to-anim.from)*e;book.position.x=anim.bookFrom+(anim.bookTo-anim.bookFrom)*e}
+  else{const ang=anim.from+(anim.to-anim.from)*e;anim.pivot.rotation.y=ang;if(anim.pivot.children[0].userData.base){bendLeaf(anim.pivot,Math.sin(e*Math.PI)*0.85)}book.position.x=anim.bookFrom+(anim.bookTo-anim.bookFrom)*e}
   if(t>=1){const cb=anim.onDone;anim=null;if(cb)cb();else busy=false}
  }
  const openAmt=Math.min(1,Math.max(0,-sheets[0].rotation.y/Math.PI));
