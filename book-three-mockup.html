@@ -92,10 +92,10 @@ function turn(d,target){
  anim={pivot,from,to,start:performance.now(),dur:1250,bookFrom,bookTo,onDone:()=>{
   if(target===5){
    // close: slide the whole spread out left, then return showing only the outside back cover, centred
-   anim={endClose:true,start:performance.now(),dur:1100,from:book.position.x,onDone:()=>{
+   slideTo(-4.6,900,()=>{
     sheets.forEach(sh=>sh.visible=false);leftStack.visible=false;endPivot.rotation.y=0;
-    slideTo(-1.26,650,()=>{busy=false});
-   }};
+    slideTo(-1.26,700,()=>{busy=false});
+   });
   }else busy=false;
  }};
 }
