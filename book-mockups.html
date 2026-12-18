@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#3d0812;color:#f7ead2;font-family:Georgia,serif;padding:24px 14px 60px}h1{font-family:Cinzel;text-align:center;letter-spacing:.2em}.grid{display:grid;gap:34px;max-width:520px;margin:auto}.label{font-family:Cinzel;letter-spacing:.18em;text-align:center;margin:0 0 10px}
+.page{aspect-ratio:.72;border-radius:4px 18px 18px 4px;padding:34px 30px;text-align:center;color:#2a1c10;box-shadow:inset 30px 0 36px -18px rgba(60,40,20,.55),0 24px 50px rgba(0,0,0,.45);background:url('parchment-real.webp') center/cover}
+.ch{font-family:Cinzel;font-size:11px;letter-spacing:.28em;color:#6d5638;text-shadow:0 1px 0 rgba(255,248,226,.8)}h2{font-family:'Cormorant Garamond';font-size:38px;margin:14px 0;text-shadow:0 1px 0 rgba(255,248,226,.75)}p{font-family:'Cormorant Garamond';font-style:italic;font-size:21px;line-height:1.45}.player{height:150px;border-radius:15px;background:#14100d url('thumb-jhvXeYA6tU0.webp') center/cover;margin-top:24px;display:grid;place-items:center;color:white;font-size:34px}
+.v1{filter:sepia(.35) saturate(1.25) brightness(.88) contrast(1.08)} .v1>*{filter:none}
+.orn{font-size:24px;color:#7a2b35;letter-spacing:.5em;margin:8px 0}
+.v3{box-shadow:inset 0 0 0 2px rgba(90,60,30,.55),inset 0 0 0 10px rgba(255,248,226,.25),inset 0 0 0 12px rgba(90,60,30,.45),inset 30px 0 36px -18px rgba(60,40,20,.55)}
+.v4{background-image:radial-gradient(ellipse at 50% 42%,rgba(255,214,150,.55),rgba(120,70,25,.18) 55%,rgba(35,18,8,.62) 100%),url('parchment-real.webp');background-size:cover}
+.v5{background-image:linear-gradient(rgba(90,110,140,.28),rgba(90,110,140,.28)),url('parchment-real.webp');background-size:cover}
+</style></head><body><h1>PAGE MOCKUPS</h1><div class="grid" id="g"></div>
+<script>
+const opts=[['1 · Older, darker parchment','v1',''],['2 · Engraved ornament','v2','<div class="orn">✦ ❦ ✦</div>'],['3 · Printed plate frame','v3',''],['4 · Candlelight','v4',''],['5 · Chapter-tinted paper (Fog blue)','v5','']];
+document.getElementById('g').innerHTML=opts.map(o=>`<section><p class="label">${o[0]}</p><div class="page ${o[1]}"><div class="ch">CHAPTER 1 · AMADEUS<br>COMPOSITION AWARD, 2023</div>${o[2]}<h2>Whispers of Carpathia</h2><p>Your fates have been written. Mercy is not on your side.</p><div class="player">▶</div></div></section>`).join('');
+</script></body></html>
