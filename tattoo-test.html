@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tattoo buttons test</title><style>
+body{margin:0;background:linear-gradient(180deg,#12352b,#071a16);color:#f3e9d2;font-family:Georgia,serif;text-align:center;padding:32px 16px}
+h1{font-weight:500;letter-spacing:.08em}.tabs{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:28px auto;max-width:760px}
+button{position:relative;width:min(42vw,320px);aspect-ratio:4/3;border:2px solid rgba(243,233,210,.25);border-radius:15px;overflow:hidden;padding:0;background:#111;cursor:pointer;opacity:.72;transition:.25s}
+button img{width:100%;height:100%;object-fit:cover;display:block}
+button span{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font:600 24px Georgia,serif;letter-spacing:.18em;text-transform:uppercase}
+button.active{opacity:1;border-color:#d8a24a;box-shadow:0 0 0 3px rgba(216,162,74,.35),0 18px 40px rgba(0,0,0,.45);transform:translateY(-3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:900px;margin:auto}
+.card{background:rgba(10,25,45,.85);border-radius:15px;padding:14px}.card img{width:100%;border-radius:15px;display:block}
+@media(max-width:640px){button{width:44vw}button span{font-size:18px}}
+</style></head><body><h1>Covers</h1><p>Test only. Tattoo buttons.</p>
+<div class="tabs">
+<button id="btn-guitar" class="active" onclick="show('guitar')"><img src="guitar-button.webp" alt="Guitar tattoo design"><span>Guitar</span></button>
+<button id="btn-piano" onclick="show('piano')"><img src="piano-button.png" alt="Piano tattoo design"><span>Piano</span></button>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const data={guitar:[['Stand By Me','NmCW8dsE1zM'],['Billie Jean','T3ursw9jf7g'],['Human','eDntINpdsLg'],['Closer','DJRiSq5cDbw']],piano:[['La Campanella','hQbcu3B2BbM'],['Mariage d\'Amour','3ElBC3zFFK8'],['Comptine','3ZZF4YdLRMo'],['Clocks','GG70Mr0-vng']]};
+function show(k){document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));document.getElementById('btn-'+k).classList.add('active');document.getElementById('grid').innerHTML=data[k].map(x=>`<div class="card"><img src="https://i.ytimg.com/vi/${x[1]}/hqdefault.jpg"><h3>${x[0]}</h3></div>`).join('')}
+show('guitar');
+</script></body></html>
