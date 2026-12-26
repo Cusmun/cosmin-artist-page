@@ -1,0 +1,35 @@
+<!doctype html>
+<title>Guestbook quiet flow test harness (temporary)</title>
+<style>:root{--serif:Georgia,serif;--ink:#222;--ink-soft:#555;--line:#bbb;--paper:#fff}body{font-family:Georgia,serif;max-width:34rem;margin:2rem auto;padding:1rem}input,textarea{display:block;width:100%;margin:.4rem 0 1rem;padding:.6rem}</style>
+<h1>TEST HARNESS — temporary, delete after testing</h1>
+<p>Mimics the existing guestbook form and a successful sign response. No real data is sent.</p>
+<div id="app"></div>
+<p><button id="reset" type="button">Reset signed state</button></p>
+<script>
+window.fetch = function () { return Promise.resolve({ ok: true, json: function () { return Promise.resolve({ ok: true }); } }); };
+document.getElementById('app').innerHTML =
+  '<form id="guestbook-form">' +
+  '<label for="gb-name">Your name</label><input id="gb-name" required>' +
+  '<label for="gb-message">A few words</label><textarea id="gb-message" required></textarea>' +
+  '<label><input id="gb-consent" type="checkbox" style="display:inline;width:auto"> Email me occasional letters</label>' +
+  '<div id="gb-email-wrap" style="display:none"><label for="gb-email">Email</label><input id="gb-email" type="email"></div>' +
+  '<button type="submit">Sign</button>' +
+  '<p id="guestbook-msg" role="status"></p></form>';
+var form = document.getElementById('guestbook-form');
+var consent = document.getElementById('gb-consent');
+consent.addEventListener('change', function () { document.getElementById('gb-email-wrap').style.display = consent.checked ? 'block' : 'none'; });
+form.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var msg = document.getElementById('guestbook-msg');
+  msg.textContent = 'One moment…';
+  fetch('https://example.invalid/guestbook', { method: 'POST' }).then(function () {
+    msg.textContent = 'Thank you — your words will appear once approved.';
+    form.reset();
+    document.getElementById('gb-email-wrap').style.display = 'none';
+  });
+});
+document.getElementById('reset').addEventListener('click', function () { localStorage.removeItem('guestbookSignedV1'); location.reload(); });
+var s = document.createElement('script');
+s.src = 'guestbook-quiet.js';
+document.body.appendChild(s);
+</script>
