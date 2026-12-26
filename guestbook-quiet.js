@@ -8,7 +8,7 @@
   'use strict';
   var KEY = 'guestbookSignedV1';
   var pendingEmailSubmitted = false;
-  var endpointBase = '';
+  var endpointBase = '';  var watchedForms = new WeakSet();  var thankedForms = new WeakSet();
   function readState() { try { return JSON.parse(window.localStorage.getItem(KEY)) || null; } catch (e) { return null; } }
   function saveState(state) { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   if (window.fetch) {
@@ -22,8 +22,8 @@
     };
   }
   function showThankYou(form, state) {
-    if (!form || form.dataset.quietThankYou || !form.parentNode) return;
-    form.dataset.quietThankYou = '1';
+    if (!form || thankedForms.has(form) || !form.parentNode) return;
+    thankedForms.add(form);
     form.style.display = 'none';
     var box = document.createElement('div');
     box.className = 'guestbook-thanks';
@@ -65,8 +65,8 @@
   function watchForm(form) {
     var state = readState();
     if (state && state.signed) { showThankYou(form, state); return; }
-    if (form.dataset.quietWatched) return;
-    form.dataset.quietWatched = '1';
+    if (watchedForms.has(form)) return;
+    watchedForms.add(form);
     form.addEventListener('submit', function () {
       var emailEl = form.querySelector('#gb-email, [id="gb-email"]');
       pendingEmailSubmitted = !!(emailEl && emailEl.value.trim());
