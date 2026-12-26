@@ -95,7 +95,7 @@
     };
   }
   function showThankYou(form, state) {
-    if (!form || thankedForms.has(form) || !form.parentNode) return;
+    if (!form || thankedForms.has(form) || !form.parentNode) return; form.style.display = 'none'; if (form.parentNode.querySelector('.guestbook-thanks')) { thankedForms.add(form); return; }
     thankedForms.add(form);
     form.style.display = 'none';
     var box = document.createElement('div');
@@ -144,8 +144,8 @@
     watchedForms.add(form);
     form.addEventListener('submit', function () {
       var emailEl = form.querySelector('#gb-email, [id="gb-email"]');
-      var nameEl = form.querySelector('#gb-name, [id="gb-name"]');
-      var messageEl = form.querySelector('#gb-message, [id="gb-message"]');
+      var nameEl = form.querySelector('[name="name"]');
+      var messageEl = form.querySelector('[name="message"]');
       pendingEmailSubmitted = !!(emailEl && emailEl.value.trim());
       pendingEntry = { name: nameEl ? nameEl.value.trim() : '', message: messageEl ? messageEl.value.trim() : '', font: 'caveat', date: new Date().toISOString() };
     }, true);
